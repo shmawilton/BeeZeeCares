@@ -1,0 +1,96 @@
+.accordion {
+  background: var(--neu-bg);
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  box-shadow: 
+    8px 8px 16px var(--neu-shadow-dark),
+    -8px -8px 16px var(--neu-shadow-light);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.accordion:hover {
+  box-shadow: 
+    10px 10px 20px var(--neu-shadow-dark),
+    -10px -10px 20px var(--neu-shadow-light);
+}
+
+.accordion-header {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  background: var(--neu-bg);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  transition: all 0.3s ease;
+  box-shadow: 
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+}
+
+.accordion-header:hover {
+  box-shadow: 
+    inset 3px 3px 6px var(--neu-shadow-dark),
+    inset -3px -3px 6px var(--neu-shadow-light);
+}
+
+.accordion-header:active {
+  box-shadow: 
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -4px -4px 8px var(--neu-shadow-light);
+}
+
+.accordion.open .accordion-header {
+  background: var(--neu-bg);
+  box-shadow: 
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -4px -4px 8px var(--neu-shadow-light);
+}
+
+.accordion-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--grey-dark);
+  transition: color 0.3s ease;
+}
+
+.accordion.open .accordion-title {
+  color: var(--purple);
+}
+
+.accordion-icon {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+  color: var(--purple);
+}
+
+.accordion.open .accordion-icon {
+  transform: rotate(180deg);
+  color: var(--purple);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  background: var(--neu-bg);
+}
+
+.accordion-content.open {
+  max-height: 1000px;
+  padding: 0;
+}
+
+.accordion-body {
+  padding: 1.25rem 1.5rem;
+  color: var(--grey);
+  line-height: 1.8;
+  background: var(--neu-bg);
+  box-shadow: 
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+}

@@ -1,0 +1,249 @@
+.org-chart-container {
+  width: 100%;
+  padding: 2rem 0;
+  overflow-x: auto;
+}
+
+.org-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  min-width: 1000px;
+  padding: 2rem;
+}
+
+.org-level {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.org-box {
+  background: var(--neu-bg);
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 
+    8px 8px 16px var(--neu-shadow-dark),
+    -8px -8px 16px var(--neu-shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
+                    linear-gradient(135deg, var(--purple), var(--green));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  text-align: center;
+  min-width: 280px;
+  transition: all 0.3s ease;
+}
+
+.org-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    10px 10px 20px var(--neu-shadow-dark),
+    -10px -10px 20px var(--neu-shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.director-box {
+  min-width: 400px;
+  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
+                    linear-gradient(135deg, var(--purple-dark), var(--green-dark));
+}
+
+.supervisor-box {
+  flex: 1;
+  max-width: 320px;
+}
+
+.coordinator-box {
+  flex: 1;
+  max-width: 320px;
+  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
+                    linear-gradient(135deg, var(--green), var(--purple));
+}
+
+.worker-box {
+  flex: 1;
+  max-width: 400px;
+}
+
+.org-icon {
+  font-size: 2.5rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.org-box h3,
+.org-box h4 {
+  color: var(--grey-dark);
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.org-box h3 {
+  font-size: 1.2rem;
+}
+
+.org-subtitle {
+  color: var(--grey);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.org-comar {
+  color: var(--purple);
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.org-responsibilities {
+  text-align: left;
+  margin-top: 1rem;
+}
+
+.org-responsibilities p {
+  color: var(--grey);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0.4rem 0;
+  padding-left: 0.5rem;
+}
+
+.org-connector {
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--purple), var(--green));
+  opacity: 0.5;
+}
+
+.org-connectors {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+}
+
+.org-connector-line {
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--purple), var(--green));
+  opacity: 0.5;
+  flex: 1;
+  max-width: 320px;
+}
+
+@media (max-width: 1200px) {
+  .org-chart {
+    min-width: 800px;
+  }
+  
+  .director-box {
+    min-width: 350px;
+  }
+  
+  .supervisor-box,
+  .coordinator-box {
+    max-width: 250px;
+  }
+  
+  .worker-box {
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .org-chart-container {
+    padding: 1rem 0;
+  }
+  
+  .org-chart {
+    min-width: auto;
+    width: 100%;
+    padding: 1rem 0.5rem;
+    gap: 1.5rem;
+  }
+  
+  .org-level {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .org-box {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 1rem 0.75rem;
+    border-radius: 16px;
+  }
+  
+  .org-icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .org-box h3 {
+    font-size: 1rem;
+  }
+  
+  .org-box h4 {
+    font-size: 0.9rem;
+  }
+  
+  .org-subtitle,
+  .org-comar {
+    font-size: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .org-responsibilities p {
+    font-size: 0.75rem;
+    margin: 0.3rem 0;
+    line-height: 1.5;
+  }
+  
+  .org-connector,
+  .org-connector-line {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .org-chart {
+    padding: 0.75rem 0.25rem;
+    gap: 1rem;
+  }
+  
+  .org-box {
+    padding: 0.875rem 0.625rem;
+    border-radius: 12px;
+  }
+  
+  .org-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .org-box h3 {
+    font-size: 0.9rem;
+  }
+  
+  .org-box h4 {
+    font-size: 0.8rem;
+  }
+  
+  .org-subtitle,
+  .org-comar {
+    font-size: 0.7rem;
+  }
+  
+  .org-responsibilities p {
+    font-size: 0.7rem;
+  }
+}
