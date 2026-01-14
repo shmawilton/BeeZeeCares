@@ -730,6 +730,22 @@
     object-fit: cover;
     object-position: center;
   }
+}
+
+@media (max-width: 600px) {
+  .hero-banner {
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+
+  .banner-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: top center;
+    display: block;
+  }
 
   .stats-section,
   .features,
@@ -741,14 +757,33 @@
 
 @media (max-width: 480px) {
   .hero-banner {
-    height: calc(100vh - 112px);
+    height: auto;
     padding: 0;
+    overflow: visible;
+    display: block;
   }
 
   .banner-image {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    height: auto;
+    object-fit: contain;
+    object-position: top center;
+    display: block;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-banner {
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+
+  .banner-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: top center;
+    display: block;
   }
 }
