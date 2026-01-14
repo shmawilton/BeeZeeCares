@@ -35,10 +35,7 @@
     4px 4px 8px var(--neu-shadow-dark),
     -4px -4px 8px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--green));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
   transition: all 0.3s ease;
   display: flex;
   align-items: center;

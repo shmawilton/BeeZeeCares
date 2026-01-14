@@ -115,8 +115,7 @@
     -6px -6px 12px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
   border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--green));
+  border: 2px solid var(--purple);
   background-origin: border-box;
   background-clip: padding-box, border-box;
 }

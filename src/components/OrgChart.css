@@ -28,11 +28,7 @@
     8px 8px 16px var(--neu-shadow-dark),
     -8px -8px 16px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--green));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
   text-align: center;
   min-width: 280px;
   transition: all 0.3s ease;
@@ -48,8 +44,7 @@
 
 .director-box {
   min-width: 400px;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple-dark), var(--green-dark));
+  border-color: var(--purple);
 }
 
 .supervisor-box {
@@ -60,8 +55,7 @@
 .coordinator-box {
   flex: 1;
   max-width: 320px;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--purple));
+  border-color: var(--green);
 }
 
 .worker-box {
@@ -118,7 +112,7 @@
 .org-connector {
   width: 3px;
   height: 40px;
-  background: linear-gradient(180deg, var(--purple), var(--green));
+  background: var(--purple);
   opacity: 0.5;
 }
 
@@ -133,7 +127,7 @@
 .org-connector-line {
   width: 3px;
   height: 40px;
-  background: linear-gradient(180deg, var(--purple), var(--green));
+  background: var(--purple);
   opacity: 0.5;
   flex: 1;
   max-width: 320px;

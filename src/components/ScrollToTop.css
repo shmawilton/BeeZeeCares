@@ -14,11 +14,7 @@
   font-size: 1.5rem;
   color: var(--grey-dark);
   box-shadow: none;
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--green));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
   z-index: 999;
   opacity: 0;
   visibility: hidden;

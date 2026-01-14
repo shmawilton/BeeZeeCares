@@ -5,10 +5,7 @@
 .counter-number {
   font-size: 3rem;
   font-weight: bold;
-  background: linear-gradient(135deg, var(--purple), var(--green));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--purple);
   animation: pulse 2s ease-in-out infinite;
 }
 
