@@ -99,18 +99,6 @@ const Eligibility = () => {
             <p className="page-subtitle-text">Understanding eligibility requirements and the referral process</p>
           </section>
 
-          {/* Intro Section */}
-          <section className="content-section eligibility-intro reveal" ref={addToRefs}>
-            <div className="intro-content">
-              <h2>Eligibility Criteria</h2>
-              <p>
-                To ensure we can provide the best possible care, we have established eligibility 
-                criteria that help us understand your needs and determine the most appropriate 
-                services for you or your loved one.
-              </p>
-            </div>
-          </section>
-
           {/* Eligibility Cards Grid */}
           <section className="content-section eligibility-cards-section">
             <div className="eligibility-grid">

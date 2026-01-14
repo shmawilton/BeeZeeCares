@@ -70,9 +70,6 @@ const AboutUs = () => {
                   }
                   details={
                     <>
-                      <p>
-                        Our leadership brings together expertise in:
-                      </p>
                       <ul className="expertise-list">
                         <li><FaCheckCircle className="list-icon" /> Licensed clinical social work</li>
                         <li><FaCheckCircle className="list-icon" /> Behavioral science and research</li>
