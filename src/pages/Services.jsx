@@ -7,15 +7,13 @@ import './PageStyles.css'
 const Services = () => {
   return (
     <div className="page">
-      <div className="page-header">
-        <div className="container">
-          <h1>Our Services</h1>
-          <p className="page-subtitle">Maryland Autism Waiver Services</p>
-        </div>
-      </div>
-
       <div className="page-content">
         <div className="container">
+          <section className="content-section">
+            <h1 className="page-title">Our Services</h1>
+            <p className="page-subtitle-text">Maryland Autism Waiver Services</p>
+          </section>
+
           {/* IISS Services */}
           <section className="content-section">
             <div className="service-detail-card">

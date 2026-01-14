@@ -8,7 +8,6 @@
 }
 
 .expertise-list li,
-.serve-list li,
 .staffing-list li,
 .safety-list li {
   padding: 0.75rem 0;
@@ -16,6 +15,13 @@
   position: relative;
   color: var(--grey);
   line-height: 1.8;
+}
+
+.serve-list .list-icon {
+  color: var(--green);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  position: static;
 }
 
 .list-icon {
@@ -56,19 +62,23 @@
   justify-content: center;
   margin: 0 auto 1.5rem;
   font-size: 2.5rem;
-  color: var(--white);
   background: var(--neu-bg);
   box-shadow: 
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid var(--purple);
-  background: var(--purple);
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+  border: none;
 }
 
+.mission-icon svg,
+.mission-icon {
+  color: var(--purple);
+}
+
+.vision-icon svg,
 .vision-icon {
-  border: 3px solid var(--green);
-  background: var(--green);
+  color: var(--green);
 }
 
 .values-section {
@@ -100,24 +110,65 @@
 
 .serve-content > p {
   font-size: 1.1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   color: var(--grey-dark);
   font-weight: 600;
+}
+
+.serve-list {
+  margin-bottom: 2rem;
+}
+
+.serve-list li {
+  background: var(--neu-bg);
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  box-shadow: 
+    4px 4px 8px var(--neu-shadow-dark),
+    -4px -4px 8px var(--neu-shadow-light),
+    inset 1px 1px 2px var(--neu-shadow-dark),
+    inset -1px -1px 2px var(--neu-shadow-light);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.serve-list li:hover {
+  transform: translateX(5px);
+  box-shadow: 
+    6px 6px 12px var(--neu-shadow-dark),
+    -6px -6px 12px var(--neu-shadow-light),
+    inset 1px 1px 2px var(--neu-shadow-dark),
+    inset -1px -1px 2px var(--neu-shadow-light);
+}
+
+.serve-list li:last-child {
+  margin-bottom: 0;
 }
 
 .referrals-box {
   background: var(--neu-bg);
   padding: 2rem;
-  border-radius: 20px;
+  border-radius: 24px;
   margin-top: 2rem;
   box-shadow: 
-    6px 6px 12px var(--neu-shadow-dark),
-    -6px -6px 12px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  border: 2px solid transparent;
-  border: 2px solid var(--purple);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+    8px 8px 16px var(--neu-shadow-dark),
+    -8px -8px 16px var(--neu-shadow-light),
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.referrals-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    10px 10px 20px var(--neu-shadow-dark),
+    -10px -10px 20px var(--neu-shadow-light),
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
 }
 
 .referrals-box h4 {
@@ -130,8 +181,14 @@
 }
 
 .box-icon {
-  color: var(--purple);
-  font-size: 1.5rem;
+  color: var(--grey);
+  font-size: 1.3rem;
+}
+
+.referrals-box p {
+  color: var(--grey);
+  line-height: 1.7;
+  margin: 0;
 }
 
 .compliance-grid {
@@ -161,14 +218,18 @@
   justify-content: center;
   margin-bottom: 1.5rem;
   font-size: 2rem;
-  color: var(--white);
   background: var(--neu-bg);
   box-shadow: 
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid var(--green);
-  background: var(--green);
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+  border: none;
+}
+
+.compliance-icon svg,
+.compliance-icon {
+  color: var(--green);
 }
 
 .compliance-card h3 {

@@ -41,18 +41,13 @@ const AboutUs = () => {
 
   return (
     <div className="page">
-      <div className="page-header">
-        <div className="container">
-          <div className="header-icon">
-            <GiHealthNormal />
-          </div>
-          <h1>About BeeZee Cares Inc</h1>
-          <p className="page-subtitle">Maryland Autism Waiver Provider</p>
-        </div>
-      </div>
-
       <div className="page-content">
         <div className="container">
+          <section className="content-section">
+            <h1 className="page-title">About BeeZee Cares Inc</h1>
+            <p className="page-subtitle-text">Maryland Autism Waiver Provider</p>
+          </section>
+
           {/* Who We Are Section */}
           <section className="content-section">
             <div className="content-grid">

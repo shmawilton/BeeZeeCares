@@ -92,18 +92,13 @@ const Eligibility = () => {
 
   return (
     <div className="page eligibility-page">
-      <div className="page-header">
-        <div className="container">
-          <div className="header-icon">
-            <FaClipboardList />
-          </div>
-          <h1>Eligibility & Referrals</h1>
-          <p className="page-subtitle">Understanding eligibility requirements and the referral process</p>
-        </div>
-      </div>
-
       <div className="page-content">
         <div className="container">
+          <section className="content-section">
+            <h1 className="page-title">Eligibility & Referrals</h1>
+            <p className="page-subtitle-text">Understanding eligibility requirements and the referral process</p>
+          </section>
+
           {/* Intro Section */}
           <section className="content-section eligibility-intro reveal" ref={addToRefs}>
             <div className="intro-content">

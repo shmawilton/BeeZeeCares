@@ -62,19 +62,24 @@
   align-items: center;
   justify-content: center;
   font-size: 2.5rem;
-  color: var(--white);
   flex-shrink: 0;
+  background: var(--neu-bg);
   box-shadow: 
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid var(--purple);
-  background: var(--purple);
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+  border: none;
 }
 
+.service-detail-icon svg,
+.service-detail-icon {
+  color: var(--purple);
+}
+
+.service-detail-icon.green svg,
 .service-detail-icon.green {
-  border: 3px solid var(--green);
-  background: var(--green);
+  color: var(--green);
 }
 
 .service-detail-card h2 {
@@ -183,6 +188,40 @@
   opacity: 0.95;
 }
 
+.page-title {
+  font-size: 2.5rem;
+  color: var(--grey-dark);
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.page-subtitle-text {
+  font-size: 1.2rem;
+  color: var(--grey);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2rem;
+  }
+  
+  .page-subtitle-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.75rem;
+  }
+  
+  .page-subtitle-text {
+    font-size: 0.95rem;
+  }
+}
+
 .page-content {
   padding: 1.5rem 0;
   background: var(--neu-bg);
@@ -252,23 +291,23 @@
   justify-content: center;
   margin: 0 auto;
   font-size: 5rem;
-  color: var(--white);
+  background: var(--neu-bg);
   box-shadow: 
     12px 12px 24px var(--neu-shadow-dark),
     -12px -12px 24px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid var(--purple);
-  background: var(--purple);
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -4px -4px 8px var(--neu-shadow-light);
+  border: none;
 }
 
+.icon-box.purple svg,
 .icon-box.purple {
-  border-color: var(--purple);
-  background: var(--purple);
+  color: var(--purple);
 }
 
+.icon-box.green svg,
 .icon-box.green {
-  border-color: var(--green);
-  background: var(--green);
+  color: var(--green);
 }
 
 .values-grid {
@@ -343,22 +382,23 @@
   justify-content: center;
   margin: 0 auto 1.5rem;
   font-size: 2rem;
-  color: var(--white);
-}
-
-.value-icon.purple {
   background: var(--neu-bg);
   box-shadow: 
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid var(--purple);
-  background: var(--purple);
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+  border: none;
 }
 
+.value-icon.purple svg,
+.value-icon.purple {
+  color: var(--purple);
+}
+
+.value-icon.green svg,
 .value-icon.green {
-  border: 3px solid var(--green);
-  background: var(--green);
+  color: var(--green);
 }
 
 .value-card h3 {
@@ -495,24 +535,24 @@
   align-items: center;
   justify-content: center;
   font-size: 2rem;
-  color: var(--white);
   margin-bottom: 1.5rem;
+  background: var(--neu-bg);
   box-shadow: 
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid var(--purple);
-  background: var(--purple);
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+  border: none;
 }
 
+.service-icon-box.purple svg,
 .service-icon-box.purple {
-  border-color: var(--purple);
-  background: var(--purple);
+  color: var(--purple);
 }
 
+.service-icon-box.green svg,
 .service-icon-box.green {
-  border-color: var(--green);
-  background: var(--green);
+  color: var(--green);
 }
 
 .service-card h3 {
