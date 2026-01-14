@@ -217,11 +217,7 @@ code {
     8px 8px 16px var(--neu-shadow-dark),
     -8px -8px 16px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--green));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
 }
 
 .btn-primary:hover {
@@ -257,11 +253,7 @@ code {
     8px 8px 16px var(--neu-shadow-dark),
     -8px -8px 16px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--green);
 }
 
 .btn-secondary:hover {
@@ -292,11 +284,7 @@ code {
     8px 8px 16px var(--neu-shadow-dark),
     -8px -8px 16px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple-dark), var(--purple));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
 }
 
 .btn-white:hover {
@@ -327,11 +315,7 @@ code {
     8px 8px 16px rgba(0, 0, 0, 0.3),
     -8px -8px 16px rgba(255, 255, 255, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--white);
 }
 
 .btn-outline:hover {

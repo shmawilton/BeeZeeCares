@@ -62,16 +62,13 @@
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--purple-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 3px solid var(--purple);
+  background: var(--purple);
 }
 
 .vision-icon {
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
+  border: 3px solid var(--green);
+  background: var(--green);
 }
 
 .values-section {
@@ -171,11 +168,8 @@
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 3px solid var(--green);
+  background: var(--green);
 }
 
 .compliance-card h3 {

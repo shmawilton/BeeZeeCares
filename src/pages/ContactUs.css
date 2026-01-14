@@ -11,9 +11,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: 
-    radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+  display: none;
   z-index: 0;
   pointer-events: none;
 }
@@ -130,23 +128,13 @@
   box-shadow: 
     4px 4px 8px rgba(0, 0, 0, 0.2),
     -2px -2px 4px rgba(255, 255, 255, 0.1);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--purple-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
+  background: var(--purple);
 }
 
 .contact-icon.green {
-  background: var(--neu-bg);
-  box-shadow: 
-    4px 4px 8px rgba(0, 0, 0, 0.2),
-    -2px -2px 4px rgba(255, 255, 255, 0.1);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--green);
+  background: var(--green);
 }
 
 .contact-info-card h3 {
@@ -191,7 +179,7 @@
   width: 60px;
   height: 60px;
   margin: 0 auto 1rem;
-  background: linear-gradient(135deg, var(--purple), var(--green));
+  background: var(--purple);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -380,7 +368,7 @@
 
 /* Success Message */
 .success-message {
-  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  background: var(--green);
   color: var(--white);
   padding: 2rem;
   border-radius: 16px;

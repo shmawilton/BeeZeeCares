@@ -93,7 +93,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+  display: none;
   opacity: 0;
   transition: opacity 0.5s;
 }

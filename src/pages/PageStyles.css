@@ -11,7 +11,7 @@
 }
 
 .page-header {
-  background: linear-gradient(135deg, var(--purple), var(--green));
+  background: var(--purple);
   color: var(--white);
   padding: 4rem 0;
   text-align: center;
@@ -20,14 +20,7 @@
 }
 
 .page-header::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
-  animation: rotate 20s linear infinite;
+  display: none;
 }
 
 @media (max-width: 768px) {
@@ -75,16 +68,13 @@
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--purple-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 3px solid var(--purple);
+  background: var(--purple);
 }
 
 .service-detail-icon.green {
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
+  border: 3px solid var(--green);
+  background: var(--green);
 }
 
 .service-detail-card h2 {
@@ -267,21 +257,18 @@
     12px 12px 24px var(--neu-shadow-dark),
     -12px -12px 24px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--purple-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 3px solid var(--purple);
+  background: var(--purple);
 }
 
 .icon-box.purple {
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--purple-dark));
+  border-color: var(--purple);
+  background: var(--purple);
 }
 
 .icon-box.green {
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
+  border-color: var(--green);
+  background: var(--green);
 }
 
 .values-grid {
@@ -365,24 +352,13 @@
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--purple-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 3px solid var(--purple);
+  background: var(--purple);
 }
 
 .value-icon.green {
-  background: var(--neu-bg);
-  box-shadow: 
-    6px 6px 12px var(--neu-shadow-dark),
-    -6px -6px 12px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 3px solid var(--green);
+  background: var(--green);
 }
 
 .value-card h3 {
@@ -402,7 +378,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--purple), var(--green));
+  background: var(--purple);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s;
@@ -422,11 +398,7 @@
     10px 10px 20px var(--neu-shadow-dark),
     -10px -10px 20px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--green));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
 }
 
 .highlight-section h2 {
@@ -529,21 +501,18 @@
     6px 6px 12px var(--neu-shadow-dark),
     -6px -6px 12px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border: 3px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--purple-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 3px solid var(--purple);
+  background: var(--purple);
 }
 
 .service-icon-box.purple {
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--purple-dark));
+  border-color: var(--purple);
+  background: var(--purple);
 }
 
 .service-icon-box.green {
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
+  border-color: var(--green);
+  background: var(--green);
 }
 
 .service-card h3 {
@@ -594,11 +563,7 @@
     8px 8px 16px var(--neu-shadow-dark),
     -8px -8px 16px var(--neu-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--green), var(--green-dark));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--green);
 }
 
 .btn-secondary:hover {
@@ -679,7 +644,7 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--purple), var(--green));
+  background: var(--purple);
   color: var(--white);
   display: flex;
   align-items: center;

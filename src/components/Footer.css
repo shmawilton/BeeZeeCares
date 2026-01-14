@@ -1,5 +1,5 @@
 .footer {
-  background: linear-gradient(180deg, var(--purple-dark) 0%, var(--grey-dark) 50%, var(--purple-dark) 100%);
+  background: var(--grey-dark);
   color: var(--white);
   padding: 4rem 0 0;
   margin-top: 4rem;
@@ -8,17 +8,7 @@
 }
 
 .footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 15% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 85% 70%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
-    linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.05) 50%, transparent 100%);
-  z-index: 0;
+  display: none;
 }
 
 .footer::after {
@@ -28,12 +18,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    var(--green) 25%, 
-    var(--purple) 50%, 
-    var(--green) 75%, 
-    transparent 100%);
+  background: var(--purple);
   z-index: 1;
 }
 
@@ -227,7 +212,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  background: var(--green);
   flex-shrink: 0;
   transition: all 0.3s ease;
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
@@ -349,7 +334,7 @@
   transform: translateX(-50%);
   width: 100px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--green), var(--purple), var(--green), transparent);
+  background: var(--purple);
 }
 
 .footer-bottom p {

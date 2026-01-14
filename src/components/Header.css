@@ -92,24 +92,7 @@
 }
 
 .nav-link::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--purple), var(--green));
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s, opacity 0.3s;
-  opacity: 0;
-  z-index: 0;
-}
-
-.nav-link:hover::before {
-  width: 200%;
-  height: 200%;
-  opacity: 0.1;
+  display: none;
 }
 
 .nav-link:hover {
@@ -133,11 +116,7 @@
   box-shadow: 
     4px 4px 8px var(--neu-shadow-dark),
     -4px -4px 8px var(--neu-shadow-light);
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--green));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
 }
 
 .nav-link.active::before {
@@ -182,19 +161,17 @@
 }
 
 .nav-link.active .nav-icon-wrapper {
-  background: linear-gradient(135deg, var(--purple), var(--green));
+  background: var(--purple);
   box-shadow: 
-    4px 4px 8px rgba(139, 92, 246, 0.4),
-    -2px -2px 4px rgba(16, 185, 129, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    4px 4px 8px var(--neu-shadow-dark),
+    -2px -2px 4px var(--neu-shadow-light);
 }
 
 .nav-link.active:hover .nav-icon-wrapper {
   transform: scale(1.15) rotate(-5deg);
   box-shadow: 
-    6px 6px 12px rgba(139, 92, 246, 0.5),
-    -3px -3px 6px rgba(16, 185, 129, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    6px 6px 12px var(--neu-shadow-dark),
+    -3px -3px 6px var(--neu-shadow-light);
 }
 
 .nav-icon {
@@ -279,11 +256,7 @@
 }
 
 .menu-toggle.active {
-  border: 2px solid transparent;
-  background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                    linear-gradient(135deg, var(--purple), var(--green));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 2px solid var(--purple);
 }
 
 .menu-toggle.active .menu-icon {
@@ -327,11 +300,7 @@
       -6px -6px 12px var(--neu-shadow-light),
       inset 0 1px 0 rgba(255, 255, 255, 0.5);
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    border: 2px solid transparent;
-    background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                      linear-gradient(135deg, var(--green), var(--green-dark));
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
+    border: 2px solid var(--green);
     flex-shrink: 0;
   }
 
@@ -345,8 +314,7 @@
   }
 
   .mobile-contact-btn.active {
-    background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
-                      linear-gradient(135deg, var(--purple), var(--green));
+    border-color: var(--purple);
   }
 
   .nav {
@@ -373,17 +341,7 @@
   }
 
   .nav::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-      radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
-    pointer-events: none;
-    z-index: 0;
+    display: none;
   }
 
   .nav > * {

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { FaArrowRight, FaCheckCircle, FaConciergeBell, FaEnvelope, FaClipboardCheck } from 'react-icons/fa'
+import { FaArrowRight, FaCheckCircle, FaConciergeBell } from 'react-icons/fa'
 import { GiHealthNormal } from 'react-icons/gi'
 import './Homepage.css'
 
@@ -47,22 +47,6 @@ const Homepage = () => {
 
       {/* Hero Banner Section */}
       <section className="hero-banner">
-        <div className="banner-overlay">
-          <div className="banner-content fade-in-up">
-            <h1>BeeZee Cares Inc.</h1>
-            <p className="banner-subtitle">Autism Waiver Services | Individualized, Ethical, Community-Based Support</p>
-            <div className="banner-buttons">
-              <Link to="/services" className="btn btn-primary">
-                <FaConciergeBell className="btn-icon-left" />
-                <span>Our Services</span>
-                <FaArrowRight className="btn-icon-right" />
-              </Link>
-              <Link to="/contact" className="btn-icon-only neu-btn-contact" title="Get in Touch">
-                <FaEnvelope />
-              </Link>
-            </div>
-          </div>
-        </div>
         <img 
           src="/Details/Copy of BeeZee Cares Banner.png" 
           alt="BeeZee Cares Banner"
