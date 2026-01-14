@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowRight, FaCheckCircle, FaConciergeBell, FaEnvelope, FaClipboardCheck } from 'react-icons/fa'
 import { GiHealthNormal } from 'react-icons/gi'
-import { HiSparkles } from 'react-icons/hi'
 import './Homepage.css'
 
 const Homepage = () => {
@@ -50,9 +49,6 @@ const Homepage = () => {
       <section className="hero-banner">
         <div className="banner-overlay">
           <div className="banner-content fade-in-up">
-            <div className="hero-icon float">
-              <GiHealthNormal />
-            </div>
             <h1>BeeZee Cares Inc.</h1>
             <p className="banner-subtitle">Autism Waiver Services | Individualized, Ethical, Community-Based Support</p>
             <div className="banner-buttons">

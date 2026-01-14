@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { FaCheckCircle, FaFileAlt, FaHandshake, FaQuestionCircle, FaPhone, FaEnvelope, FaClipboardList, FaUserCheck, FaMapMarkerAlt, FaCalendarCheck } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
-import { HiSparkles } from 'react-icons/hi'
 import './PageStyles.css'
 import './Eligibility.css'
 
@@ -95,7 +94,7 @@ const Eligibility = () => {
     <div className="page eligibility-page">
       <div className="page-header">
         <div className="container">
-          <div className="header-icon float">
+          <div className="header-icon">
             <FaClipboardList />
           </div>
           <h1>Eligibility & Referrals</h1>
@@ -108,7 +107,6 @@ const Eligibility = () => {
           {/* Intro Section */}
           <section className="content-section eligibility-intro reveal" ref={addToRefs}>
             <div className="intro-content">
-              <HiSparkles className="intro-icon" />
               <h2>Eligibility Criteria</h2>
               <p>
                 To ensure we can provide the best possible care, we have established eligibility 
@@ -162,7 +160,6 @@ const Eligibility = () => {
           {/* Referral Process Section */}
           <section className="content-section referral-section">
             <div className="section-header reveal" ref={addToRefs}>
-              <HiSparkles className="section-header-icon" />
               <h2>Referral Process</h2>
               <p>
                 We accept referrals from various sources including individuals, family members, 

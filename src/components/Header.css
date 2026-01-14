@@ -18,6 +18,16 @@
   align-items: center;
 }
 
+@media (min-width: 1024px) {
+  .header-container {
+    padding: 0.5rem 2rem;
+  }
+
+  .logo {
+    height: 90px;
+  }
+}
+
 .logo-container {
   display: flex;
   align-items: center;

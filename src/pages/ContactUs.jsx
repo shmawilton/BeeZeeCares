@@ -50,9 +50,6 @@ const ContactUs = () => {
     <div className="page contact-page">
       <div className="page-header">
         <div className="container">
-          <div className="header-icon float">
-            <FaEnvelope />
-          </div>
           <h1>Contact Us</h1>
           <p className="page-subtitle">BeeZee Cares Inc. - Maryland Autism Waiver Provider</p>
         </div>

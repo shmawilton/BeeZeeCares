@@ -750,7 +750,6 @@
   display: inline-block;
   margin-right: 0.5rem;
   color: var(--purple);
-  animation: rotate 3s linear infinite;
 }
 
 @media (max-width: 768px) {

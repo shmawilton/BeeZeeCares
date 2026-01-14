@@ -126,7 +126,6 @@
   margin-bottom: 1.5rem;
   color: var(--white);
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-  animation: float 3s ease-in-out infinite, pulse 2s ease-in-out infinite;
   display: inline-block;
 }
 
@@ -155,6 +154,30 @@
   flex-wrap: wrap;
   animation: fadeInUp 1.2s ease-out;
   align-items: center;
+}
+
+.banner-buttons .btn-primary {
+  box-shadow: none;
+}
+
+.banner-buttons .btn-primary:hover {
+  box-shadow: none;
+}
+
+.banner-buttons .btn-primary:active {
+  box-shadow: none;
+}
+
+.banner-buttons .btn-icon-only {
+  box-shadow: none;
+}
+
+.banner-buttons .btn-icon-only:hover {
+  box-shadow: none;
+}
+
+.banner-buttons .btn-icon-only:active {
+  box-shadow: none;
 }
 
 /* Intro Section */
@@ -334,7 +357,6 @@
 
 .title-icon {
   color: var(--purple);
-  animation: rotate 3s linear infinite;
 }
 
 @media (max-width: 768px) {

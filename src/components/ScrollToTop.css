@@ -13,10 +13,7 @@
   justify-content: center;
   font-size: 1.5rem;
   color: var(--grey-dark);
-  box-shadow: 
-    8px 8px 16px var(--neu-shadow-dark),
-    -8px -8px 16px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: none;
   border: 2px solid transparent;
   background-image: linear-gradient(var(--neu-bg), var(--neu-bg)),
                     linear-gradient(135deg, var(--purple), var(--green));
@@ -37,17 +34,12 @@
 
 .scroll-to-top:hover {
   transform: translateY(-5px) scale(1.1);
-  box-shadow: 
-    10px 10px 20px var(--neu-shadow-dark),
-    -10px -10px 20px var(--neu-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow: none;
   color: var(--purple);
 }
 
 .scroll-to-top:active {
-  box-shadow: 
-    inset 5px 5px 10px var(--neu-shadow-dark),
-    inset -5px -5px 10px var(--neu-shadow-light);
+  box-shadow: none;
   transform: translateY(-2px) scale(0.95);
 }
 

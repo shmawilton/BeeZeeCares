@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { FaUsers, FaHeart, FaAward, FaHandshake, FaStar, FaShieldAlt, FaUserCheck, FaClipboardList, FaFileAlt, FaCheckCircle } from 'react-icons/fa'
 import { GiHealthNormal } from 'react-icons/gi'
-import { HiSparkles } from 'react-icons/hi'
 import { Link } from 'react-router-dom'
 import OrgChart from '../components/OrgChart'
 import CollapsibleSection from '../components/CollapsibleSection'
@@ -44,7 +43,7 @@ const AboutUs = () => {
     <div className="page">
       <div className="page-header">
         <div className="container">
-          <div className="header-icon float">
+          <div className="header-icon">
             <GiHealthNormal />
           </div>
           <h1>About BeeZee Cares Inc</h1>
@@ -59,7 +58,6 @@ const AboutUs = () => {
             <div className="content-grid">
               <div className="content-text reveal" ref={addToRefs}>
                 <h2>
-                  <HiSparkles className="title-icon" />
                   Who We Are
                 </h2>
                 <p>
@@ -96,7 +94,7 @@ const AboutUs = () => {
                 />
               </div>
               <div className="content-image reveal" ref={addToRefs}>
-                <div className="icon-box purple float">
+                <div className="icon-box purple">
                   <FaHeart />
                 </div>
               </div>
@@ -106,7 +104,6 @@ const AboutUs = () => {
           {/* Mission, Vision & Values */}
           <section className="content-section">
             <h2 className="text-center reveal" ref={addToRefs}>
-              <HiSparkles className="title-icon" />
               Mission, Vision & Values
             </h2>
             
@@ -179,7 +176,6 @@ const AboutUs = () => {
           {/* Who We Serve */}
           <section className="content-section">
             <h2 className="text-center reveal" ref={addToRefs}>
-              <HiSparkles className="title-icon" />
               Who We Serve
             </h2>
             <div className="serve-content reveal" ref={addToRefs}>
@@ -227,7 +223,6 @@ const AboutUs = () => {
           {/* Organizational Chart */}
           <section className="content-section">
             <h2 className="text-center reveal" ref={addToRefs}>
-              <HiSparkles className="title-icon" />
               Staffing Structure & Reporting Relationships
             </h2>
             <div className="org-chart-section reveal" ref={addToRefs}>
@@ -288,7 +283,6 @@ const AboutUs = () => {
           {/* Compliance & Quality Assurance */}
           <section className="content-section">
             <h2 className="text-center reveal" ref={addToRefs}>
-              <HiSparkles className="title-icon" />
               Compliance & Quality Assurance
             </h2>
             <div className="compliance-grid">
@@ -342,7 +336,6 @@ const AboutUs = () => {
           {/* Health, Safety & Risk Management */}
           <section className="content-section">
             <h2 className="text-center reveal" ref={addToRefs}>
-              <HiSparkles className="title-icon" />
               Health, Safety & Risk Management
             </h2>
             <div className="safety-content reveal" ref={addToRefs}>

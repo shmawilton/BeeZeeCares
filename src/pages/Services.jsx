@@ -1,6 +1,5 @@
 import { FaCheckCircle, FaUsers, FaShieldAlt, FaHandshake, FaClipboardList, FaHeart, FaHome, FaStar } from 'react-icons/fa'
 import { GiHealthNormal } from 'react-icons/gi'
-import { HiSparkles } from 'react-icons/hi'
 import { Link } from 'react-router-dom'
 import Accordion from '../components/Accordion'
 import './PageStyles.css'
@@ -75,7 +74,6 @@ const Services = () => {
           {/* FAQ Section */}
           <section className="content-section">
             <h2 className="text-center">
-              <HiSparkles className="title-icon" />
               Frequently Asked Questions
             </h2>
             <div className="faq-section">
