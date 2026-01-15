@@ -1,5 +1,4 @@
-import { FaCheckCircle, FaUsers, FaShieldAlt, FaHandshake, FaClipboardList, FaHeart, FaHome, FaStar } from 'react-icons/fa'
-import { GiHealthNormal } from 'react-icons/gi'
+import { FaCheckCircle, FaUsers, FaShieldAlt, FaHandshake, FaClipboardList, FaHeart, FaHome, FaStar, FaBed } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import Accordion from '../components/Accordion'
 import './PageStyles.css'
@@ -48,7 +47,7 @@ const Services = () => {
             <div className="service-detail-card">
               <div className="service-detail-header">
                 <div className="service-detail-icon green">
-                  <FaHeart />
+                  <FaBed />
                 </div>
                 <h2>Respite Services</h2>
               </div>

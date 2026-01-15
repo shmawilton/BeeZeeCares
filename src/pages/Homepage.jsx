@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { FaArrowRight, FaCheckCircle, FaConciergeBell } from 'react-icons/fa'
-import { GiHealthNormal } from 'react-icons/gi'
+import { FaArrowRight, FaCheckCircle, FaConciergeBell, FaBed } from 'react-icons/fa'
 import './Homepage.css'
 
 const Homepage = () => {
@@ -97,7 +96,7 @@ const Homepage = () => {
             </div>
             <div className="service-preview-card service-card-respite reveal" ref={addToRefs}>
               <div className="service-icon-wrapper">
-                <GiHealthNormal className="service-icon" />
+                <FaBed className="service-icon" />
               </div>
               <h3>Respite Services</h3>
               <p>

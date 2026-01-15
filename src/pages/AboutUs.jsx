@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { FaUsers, FaHeart, FaAward, FaHandshake, FaStar, FaShieldAlt, FaUserCheck, FaClipboardList, FaFileAlt, FaCheckCircle } from 'react-icons/fa'
 import { GiHealthNormal } from 'react-icons/gi'
 import { Link } from 'react-router-dom'
-import OrgChart from '../components/OrgChart'
 import CollapsibleSection from '../components/CollapsibleSection'
 import './PageStyles.css'
 import './AboutUs.css'
@@ -206,66 +205,6 @@ const AboutUs = () => {
                       <li><FaCheckCircle className="list-icon" /> Background checks, credential verification, and training records are maintained</li>
                       <li><FaCheckCircle className="list-icon" /> Clear role distinctions are upheld between therapeutic, habilitative, and support services</li>
                     </ul>
-                  }
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* Organizational Chart */}
-          <section className="content-section">
-            <h2 className="text-center reveal" ref={addToRefs}>
-              Staffing Structure & Reporting Relationships
-            </h2>
-            <div className="org-chart-section reveal" ref={addToRefs}>
-              <OrgChart />
-              <div className="org-chart-text">
-                <CollapsibleSection
-                  summary={
-                    <p>
-                      BeeZee Cares Inc. maintains a clearly defined staffing structure to support the delivery of 
-                      Individualized Intensive Support Services (IISS) and Respite Care services under the Maryland Autism Waiver. 
-                      The Program Director holds overall responsibility, with supervisors and coordinators reporting directly.
-                    </p>
-                  }
-                  details={
-                    <>
-                      <p>
-                        BeeZee Cares Inc. maintains a clearly defined staffing structure to support the delivery of 
-                        Individualized Intensive Support Services (IISS) and Respite Care services under the Maryland Autism Waiver.
-                      </p>
-                      <p>
-                        The Program Director holds overall responsibility for Autism Waiver compliance, service oversight, 
-                        incident management and reporting, quality assurance, and adherence to COMAR 10.09.56. All supervisory 
-                        and administrative roles report to the Program Director.
-                      </p>
-                      <p>
-                        The Supervisor of Direct Care Workers (IISS) reports directly to the Program Director and provides 
-                        professional and programmatic supervision to IISS Direct Care Workers in accordance with COMAR 10.09.56.06. 
-                        This role supports staff competency, behavior support guidance, service quality, and participant safety. 
-                        The IISS Supervisor does not provide direct services and does not bill Medicaid.
-                      </p>
-                      <p>
-                        The Supervisor of Respite Care Workers reports directly to the Program Director and provides professional 
-                        oversight and consultation to Respite Care Workers in accordance with COMAR 10.09.56.07. This role ensures 
-                        respite services are delivered consistent with authorized Person-Centered Plans, staff competency standards, 
-                        and participant safety requirements. The Respite Supervisor does not provide direct services and does not bill Medicaid.
-                      </p>
-                      <p>
-                        The Program Coordinator reports directly to the Program Director and serves in an internal administrative support role. 
-                        The Program Coordinator does not supervise direct care staff, does not investigate incidents, and does not bill Medicaid. 
-                        Responsibilities include scheduling coordination, documentation tracking for completeness, staff onboarding support, 
-                        and routine administrative communication.
-                      </p>
-                      <p>
-                        Direct Care Workers (IISS and Respite) deliver one-to-one, non-clinical services in accordance with authorized 
-                        service plans and Person-Centered Plans and work under the supervision of the appropriate qualified Supervisor.
-                      </p>
-                      <p>
-                        This structure ensures clear separation of service delivery, supervision, and administration while maintaining 
-                        consistent oversight, compliance with COMAR requirements, and protection of participant health and safety.
-                      </p>
-                    </>
                   }
                 />
               </div>
