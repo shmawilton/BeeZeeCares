@@ -28,7 +28,7 @@ const Footer = () => {
             </li>
             <li>
               <IoMailOutline className="footer-contact-icon" />
-              <span>info@beezeecares.org</span>
+              <span>hello@beezeecares.com</span>
             </li>
           </ul>
         </div>
