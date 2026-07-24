@@ -319,7 +319,7 @@
 
 @media (max-width: 768px) {
   .values-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 1rem;
   }
 }
@@ -474,7 +474,7 @@
 
 @media (max-width: 768px) {
   .services-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 1rem;
   }
 }
@@ -768,6 +768,34 @@
 
   .content-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .content-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .content-section h2 {
+    font-size: 1.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .content-section p,
+  .intro-text,
+  .cta-box p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .cta-box {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+  }
+
+  .cta-buttons {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .icon-box {
@@ -791,5 +819,40 @@
 
   .info-box {
     flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-title {
+    font-size: 1.7rem;
+    line-height: 1.25;
+  }
+
+  .page-subtitle-text {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+
+  .page-content {
+    padding-top: 0.75rem;
+  }
+
+  .service-detail-card {
+    border-radius: 16px;
+    padding: 1.25rem 1rem;
+  }
+
+  .service-detail-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    font-size: 1.8rem;
+  }
+
+  .service-features li {
+    line-height: 1.6;
   }
 }

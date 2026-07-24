@@ -1,7 +1,39 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { FaArrowRight, FaCheckCircle, FaConciergeBell, FaBed } from 'react-icons/fa'
+import {
+  FaArrowRight,
+  FaCheckCircle,
+  FaConciergeBell,
+  FaEnvelope,
+  FaHandshake,
+  FaHeart,
+  FaUsers
+} from 'react-icons/fa'
 import './Homepage.css'
+
+const programHighlights = [
+  {
+    title: 'Maryland Autism Waiver Services',
+    description:
+      'BeeZee Cares is currently in the process of becoming an approved provider for the Maryland Autism Waiver.',
+    icon: <FaCheckCircle />,
+    color: 'purple'
+  },
+  {
+    title: 'Inclusive Community Programs',
+    description:
+      'We offer educational workshops, caregiver support, inclusive recreation, adaptive programming, and community events.',
+    icon: <FaUsers />,
+    color: 'green'
+  },
+  {
+    title: 'Partnerships That Expand Access',
+    description:
+      'We collaborate with families, professionals, organizations, and community partners to create opportunities for belonging.',
+    icon: <FaHandshake />,
+    color: 'purple'
+  }
+]
 
 const Homepage = () => {
   const revealRefs = useRef([])
@@ -37,17 +69,9 @@ const Homepage = () => {
 
   return (
     <div className="homepage">
-      {/* Animated Background Elements */}
-      <div className="animated-bg">
-        <div className="floating-shape shape-1"></div>
-        <div className="floating-shape shape-2"></div>
-        <div className="floating-shape shape-3"></div>
-      </div>
-
-      {/* Hero Banner Section */}
       <section className="hero-banner">
-        <img 
-          src="/Details/Copy of BeeZee Cares Banner.png" 
+        <img
+          src="/Details/Copy of BeeZee Cares Banner.png"
           alt="BeeZee Cares Banner"
           className="banner-image"
           onError={(e) => {
@@ -56,65 +80,89 @@ const Homepage = () => {
         />
       </section>
 
-      {/* Intro Section */}
+      <section className="hero-copy-section">
+        <div className="container">
+          <div className="hero-copy reveal" ref={addToRefs}>
+            <p className="eyebrow">BeeZee Cares Inc.</p>
+            <h1>Supporting Independence. Strengthening Families. Building Inclusive Communities.</h1>
+            <p>
+              BeeZee Cares is a Maryland nonprofit dedicated to empowering individuals with disabilities,
+              strengthening families, and creating more inclusive communities through person-centered services,
+              education, community partnerships, and inclusive programs.
+            </p>
+            <p>
+              Founded by licensed and doctoral-trained professionals, we work alongside individuals, families,
+              caregivers, and community partners to create opportunities for learning, growth, connection, and
+              belonging.
+            </p>
+            <p>We connect people, organizations, and expertise to improve lives for all people.</p>
+            <div className="hero-actions">
+              <Link to="/services" className="btn btn-primary">
+                <FaConciergeBell className="btn-icon-left" />
+                <span>Explore Our Programs</span>
+                <FaArrowRight className="btn-icon-right" />
+              </Link>
+              <Link to="/eligibility" className="btn btn-secondary">
+                <FaHandshake className="btn-icon-left" />
+                <span>Partner With Us</span>
+              </Link>
+              <Link to="/contact" className="btn btn-white">
+                <FaEnvelope className="btn-icon-left" />
+                <span>Contact Us</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="intro-section">
         <div className="container">
           <div className="intro-content reveal" ref={addToRefs}>
+            <div className="intro-icon">
+              <FaHeart />
+            </div>
+            <h2>Our Mission</h2>
             <p>
-              BeeZee Cares Inc. is a Maryland-based provider dedicated to delivering high-quality 
-              Individualized Intensive Support Services (IISS) and Respite to children and youth enrolled 
-              in the Maryland Autism Waiver.
+              BeeZee Cares empowers individuals, strengthens families, and builds inclusive communities by
+              providing person-centered services, education, advocacy, and community partnerships that promote
+              health, independence, dignity, and lifelong well-being.
             </p>
             <p>
-              Our organization was founded by licensed and doctoral-trained professionals with extensive 
-              experience in behavioral health, social work, program management, and family-centered care. 
-              BeeZee Cares exists to ensure individuals and families receive consistent, safe, and 
-              developmentally appropriate supports that enhance independence, stability, and quality of life.
-            </p>
-            <p>
-              Services are delivered in accordance with COMAR 10.09.56 and all applicable Maryland Medicaid 
-              Autism Waiver requirements.
+              We place particular emphasis on supporting individuals with autism spectrum disorder, intellectual
+              and developmental disabilities, neurodevelopmental disabilities, behavioral health conditions,
+              physical disabilities, and other support needs.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Services Preview */}
       <section className="services-preview">
         <div className="container">
-          <h2 className="section-title reveal" ref={addToRefs}>Autism Waiver Services Offered</h2>
+          <h2 className="section-title reveal" ref={addToRefs}>Programs & Services</h2>
+          <p className="section-subtitle reveal" ref={addToRefs}>
+            Person-centered services, educational opportunities, inclusive community programs, and strategic
+            partnerships that support individuals with disabilities, their families, and the broader community.
+          </p>
           <div className="services-grid">
-            <div className="service-preview-card service-card-iiss reveal" ref={addToRefs}>
-              <div className="service-icon-wrapper">
-                <FaCheckCircle className="service-icon" />
+            {programHighlights.map((item) => (
+              <div key={item.title} className={`service-preview-card service-card-${item.color} reveal`} ref={addToRefs}>
+                <div className="service-icon-wrapper">
+                  <span className="service-icon">{item.icon}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </div>
-              <h3>Individualized Intensive Support Services (IISS)</h3>
-              <p>
-                IISS services are designed to support individuals who require intensive, structured assistance 
-                to address behavioral, emotional, or functional needs that impact daily living.
-              </p>
-            </div>
-            <div className="service-preview-card service-card-respite reveal" ref={addToRefs}>
-              <div className="service-icon-wrapper">
-                <FaBed className="service-icon" />
-              </div>
-              <h3>Respite Services</h3>
-              <p>
-                Respite services provide temporary relief to caregivers while ensuring the individual receives 
-                safe, appropriate, and engaging care.
-              </p>
-            </div>
+            ))}
           </div>
           <div className="text-center">
             <Link to="/services" className="btn btn-primary btn-animated">
               <FaConciergeBell className="btn-icon-left" />
-              <span>View All Services</span>
+              <span>Learn More About Programs</span>
               <FaArrowRight className="btn-icon-right" />
             </Link>
           </div>
         </div>
       </section>
-
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { FaBars, FaTimes, FaHome, FaInfoCircle, FaConciergeBell, FaClipboardCheck, FaEnvelope } from 'react-icons/fa'
+import { FaBars, FaTimes, FaHome, FaInfoCircle, FaConciergeBell, FaHandshake, FaEnvelope } from 'react-icons/fa'
 import { useState } from 'react'
 import './Header.css'
 
@@ -66,7 +66,7 @@ const Header = () => {
             <span className="nav-icon-wrapper">
               <FaConciergeBell className="nav-icon" />
             </span>
-            <span className="nav-text">Services</span>
+            <span className="nav-text">Programs</span>
           </Link>
           <Link 
             to="/eligibility" 
@@ -74,9 +74,9 @@ const Header = () => {
             onClick={() => setIsMenuOpen(false)}
           >
             <span className="nav-icon-wrapper">
-              <FaClipboardCheck className="nav-icon" />
+              <FaHandshake className="nav-icon" />
             </span>
-            <span className="nav-text">Eligibility</span>
+            <span className="nav-text">Get Involved</span>
           </Link>
           <Link 
             to="/contact" 

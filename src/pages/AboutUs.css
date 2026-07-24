@@ -90,6 +90,47 @@
   color: var(--grey-dark);
 }
 
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.approach-card,
+.partnership-list li {
+  background: var(--neu-bg);
+  border-radius: 18px;
+  box-shadow:
+    6px 6px 12px var(--neu-shadow-dark),
+    -6px -6px 12px var(--neu-shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: var(--grey-dark);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  line-height: 1.7;
+  padding: 1.1rem 1.25rem;
+}
+
+.list-icon-static {
+  color: var(--green);
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.partnership-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.highlight-icon {
+  color: var(--purple);
+}
+
 .values-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));

@@ -1,10 +1,77 @@
 import { useEffect, useRef } from 'react'
-import { FaUsers, FaHeart, FaAward, FaHandshake, FaStar, FaShieldAlt, FaUserCheck, FaClipboardList, FaFileAlt, FaCheckCircle } from 'react-icons/fa'
-import { GiHealthNormal } from 'react-icons/gi'
+import {
+  FaAward,
+  FaCheckCircle,
+  FaHandshake,
+  FaHeart,
+  FaStar,
+  FaUsers
+} from 'react-icons/fa'
 import { Link } from 'react-router-dom'
-import CollapsibleSection from '../components/CollapsibleSection'
 import './PageStyles.css'
 import './AboutUs.css'
+
+const values = [
+  {
+    title: 'Dignity',
+    description: 'We honor the inherent worth, humanity, and individuality of every person.',
+    icon: <FaHeart />,
+    color: 'purple'
+  },
+  {
+    title: 'Person-Centered',
+    description: "We build services around each person's strengths, goals, preferences, and choices.",
+    icon: <FaUsers />,
+    color: 'green'
+  },
+  {
+    title: 'Family Partnership',
+    description: 'We work alongside families and caregivers as valued partners in every stage of support.',
+    icon: <FaHandshake />,
+    color: 'purple'
+  },
+  {
+    title: 'Inclusion',
+    description: 'We create opportunities for belonging, accessibility, participation, and community connection.',
+    icon: <FaStar />,
+    color: 'green'
+  },
+  {
+    title: 'Excellence',
+    description: 'We provide ethical, dependable, and evidence-informed services with professionalism and accountability.',
+    icon: <FaAward />,
+    color: 'purple'
+  },
+  {
+    title: 'Cultural Responsiveness',
+    description: 'We respect and celebrate the cultures, languages, identities, and lived experiences of those we serve.',
+    icon: <FaUsers />,
+    color: 'green'
+  },
+  {
+    title: 'Collaboration',
+    description: 'We believe lasting impact is achieved through strong partnerships with families, professionals, organizations, and communities.',
+    icon: <FaHandshake />,
+    color: 'purple'
+  }
+]
+
+const approachPoints = [
+  'Person- and family-centered support',
+  'Strengths-based practices',
+  'Culturally responsive and trauma-informed care',
+  'Evidence-informed decision-making',
+  'Accessible, community-based services',
+  'Meaningful, individualized outcomes'
+]
+
+const partnershipCommitments = [
+  'Listening to families and respecting their lived experiences',
+  'Promoting collaboration across home, school, healthcare, and community settings',
+  'Communicating openly and professionally',
+  'Providing education, resources, and connections to community supports',
+  'Supporting the well-being of both individuals and their caregivers'
+]
 
 const AboutUs = () => {
   const revealRefs = useRef([])
@@ -43,46 +110,27 @@ const AboutUs = () => {
       <div className="page-content">
         <div className="container">
           <section className="content-section">
-            <h1 className="page-title">About BeeZee Cares Inc</h1>
-            <p className="page-subtitle-text">Maryland Autism Waiver Provider</p>
+            <h1 className="page-title">About BeeZee Cares Inc.</h1>
+            <p className="page-subtitle-text">
+              Supporting independence, strengthening families, and building inclusive communities.
+            </p>
           </section>
 
-          {/* Who We Are Section */}
           <section className="content-section">
             <div className="content-grid">
               <div className="content-text reveal" ref={addToRefs}>
-                <h2>
-                  Who We Are
-                </h2>
+                <h2>Who We Are</h2>
                 <p>
-                  BeeZee Cares Inc. is a mission-driven organization created in response to a critical need 
-                  for reliable, culturally responsive, and well-supervised community-based autism services.
+                  BeeZee Cares is a Maryland nonprofit dedicated to empowering individuals with disabilities,
+                  strengthening families, and creating more inclusive communities through person-centered
+                  services, education, community partnerships, and inclusive programs.
                 </p>
-                <CollapsibleSection
-                  summary={
-                    <>
-                      <p>
-                        Our leadership brings together expertise in licensed clinical social work, behavioral science, 
-                        program design, care coordination, and staff supervision.
-                      </p>
-                    </>
-                  }
-                  details={
-                    <>
-                      <ul className="expertise-list">
-                        <li><FaCheckCircle className="list-icon" /> Licensed clinical social work</li>
-                        <li><FaCheckCircle className="list-icon" /> Behavioral science and research</li>
-                        <li><FaCheckCircle className="list-icon" /> Program design and evaluation</li>
-                        <li><FaCheckCircle className="list-icon" /> Care coordination and family systems</li>
-                        <li><FaCheckCircle className="list-icon" /> Staff supervision and compliance management</li>
-                      </ul>
-                      <p>
-                        BeeZee Cares was intentionally structured to meet provider readiness standards, with policies, 
-                        staffing models, and documentation systems designed before service delivery begins.
-                      </p>
-                    </>
-                  }
-                />
+                <p>
+                  Founded by licensed and doctoral-trained professionals, we work alongside individuals,
+                  families, caregivers, and community partners to create opportunities for learning, growth,
+                  connection, and belonging.
+                </p>
+                <p>We connect people, organizations, and expertise to improve lives for all people.</p>
               </div>
               <div className="content-image reveal" ref={addToRefs}>
                 <div className="icon-box purple">
@@ -92,21 +140,26 @@ const AboutUs = () => {
             </div>
           </section>
 
-          {/* Mission, Vision & Values */}
           <section className="content-section">
             <h2 className="text-center reveal" ref={addToRefs}>
               Mission, Vision & Values
             </h2>
-            
+
             <div className="mission-vision-grid">
               <div className="mission-card reveal" ref={addToRefs}>
                 <div className="mission-icon">
                   <FaAward />
                 </div>
-                <h3>Mission</h3>
+                <h3>Our Mission</h3>
                 <p>
-                  To provide individualized, ethical, and high-quality autism waiver services that support 
-                  safety, skill development, caregiver stability, and community inclusion.
+                  BeeZee Cares empowers individuals, strengthens families, and builds inclusive communities by
+                  providing person-centered services, education, advocacy, and community partnerships that
+                  promote health, independence, dignity, and lifelong well-being.
+                </p>
+                <p>
+                  We place particular emphasis on supporting individuals with autism spectrum disorder,
+                  intellectual and developmental disabilities, neurodevelopmental disabilities, behavioral
+                  health conditions, physical disabilities, and other support needs.
                 </p>
               </div>
 
@@ -114,200 +167,96 @@ const AboutUs = () => {
                 <div className="vision-icon">
                   <FaStar />
                 </div>
-                <h3>Vision</h3>
+                <h3>Our Vision</h3>
                 <p>
-                  A service system where individuals with autism and their families receive consistent, 
-                  respectful, and dependable support that strengthens long-term outcomes.
+                  We envision communities where people of all abilities are welcomed, valued, supported, and
+                  empowered to live meaningful, self-directed, and fulfilling lives.
                 </p>
               </div>
             </div>
 
             <div className="values-section reveal" ref={addToRefs}>
-              <h3 className="text-center">Core Values</h3>
+              <h3 className="text-center">Our Values</h3>
               <div className="values-grid">
-                <div className="value-card">
-                  <div className="value-icon purple">
-                    <FaUsers />
+                {values.map((value) => (
+                  <div className="value-card" key={value.title}>
+                    <div className={`value-icon ${value.color}`}>
+                      {value.icon}
+                    </div>
+                    <h4>{value.title}</h4>
+                    <p>{value.description}</p>
                   </div>
-                  <h4>Person-Centered Care</h4>
-                  <p>Services are driven by the individual's needs, goals, and ISP.</p>
-                </div>
-                <div className="value-card">
-                  <div className="value-icon green">
-                    <FaShieldAlt />
-                  </div>
-                  <h4>Safety & Accountability</h4>
-                  <p>Strong supervision, documentation, and incident response.</p>
-                </div>
-                <div className="value-card">
-                  <div className="value-icon purple">
-                    <FaHandshake />
-                  </div>
-                  <h4>Family Partnership</h4>
-                  <p>Families are collaborators, not bystanders.</p>
-                </div>
-                <div className="value-card">
-                  <div className="value-icon green">
-                    <FaAward />
-                  </div>
-                  <h4>Professional Integrity</h4>
-                  <p>Clear scope of practice and ethical boundaries.</p>
-                </div>
-                <div className="value-card">
-                  <div className="value-icon purple">
-                    <FaClipboardList />
-                  </div>
-                  <h4>Compliance & Quality Improvement</h4>
-                  <p>Continuous monitoring and improvement.</p>
-                </div>
+                ))}
               </div>
             </div>
           </section>
 
-          {/* Who We Serve */}
-          <section className="content-section">
-            <h2 className="text-center reveal" ref={addToRefs}>
-              Who We Serve
-            </h2>
-            <div className="serve-content reveal" ref={addToRefs}>
-              <p>BeeZee Cares Inc. serves:</p>
-              <ul className="serve-list">
-                <li><FaCheckCircle className="list-icon" /> Children and youth enrolled in the Maryland Autism Waiver</li>
-                <li><FaCheckCircle className="list-icon" /> Individuals authorized for IISS and/or Respite services</li>
-                <li><FaCheckCircle className="list-icon" /> Families seeking reliable, professional community-based supports</li>
-              </ul>
-              <div className="referrals-box">
-                <h4><FaFileAlt className="box-icon" /> Referrals</h4>
-                <p>Services are initiated through Service Coordination following authorization in the individual's ISP.</p>
-              </div>
-            </div>
-          </section>
-
-          {/* Staffing & Supervision */}
           <section className="content-section highlight-section">
             <div className="highlight-content">
-              <FaUserCheck className="highlight-icon" />
+              <FaUsers className="highlight-icon" />
               <div>
-                <h2>Staffing & Supervision</h2>
-                <h3>Qualified & Supervised Staff</h3>
-                <CollapsibleSection
-                  summary={
-                    <p>
-                      BeeZee Cares Inc. maintains a structured staffing and supervision model to ensure safety, 
-                      consistency, and quality. All staff receive proper training, supervision, and background checks.
-                    </p>
-                  }
-                  details={
-                    <ul className="staffing-list">
-                      <li><FaCheckCircle className="list-icon" /> Direct support staff receive orientation, training, and ongoing supervision</li>
-                      <li><FaCheckCircle className="list-icon" /> Supervisors meet qualification requirements under COMAR 10.09.56</li>
-                      <li><FaCheckCircle className="list-icon" /> On-call professional support is available as required</li>
-                      <li><FaCheckCircle className="list-icon" /> Background checks, credential verification, and training records are maintained</li>
-                      <li><FaCheckCircle className="list-icon" /> Clear role distinctions are upheld between therapeutic, habilitative, and support services</li>
-                    </ul>
-                  }
-                />
+                <h2>How We Work</h2>
+                <h3>Support Built Around the Person</h3>
+                <p>
+                  At BeeZee Cares, we believe support should be built around the individual, not the other way
+                  around. Every person has unique strengths, goals, preferences, and circumstances, and our
+                  approach reflects those differences.
+                </p>
               </div>
             </div>
           </section>
 
-          {/* Compliance & Quality Assurance */}
           <section className="content-section">
-            <h2 className="text-center reveal" ref={addToRefs}>
-              Compliance & Quality Assurance
-            </h2>
-            <div className="compliance-grid">
-              <div className="compliance-card reveal" ref={addToRefs}>
-                <div className="compliance-icon">
-                  <FaShieldAlt />
+            <div className="approach-grid">
+              {approachPoints.map((point) => (
+                <div className="approach-card reveal" ref={addToRefs} key={point}>
+                  <FaCheckCircle className="list-icon-static" />
+                  <span>{point}</span>
                 </div>
-                <h3>Compliance Commitment</h3>
-                <CollapsibleSection
-                  summary={
-                    <p>BeeZee Cares Inc. operates in full alignment with COMAR 10.09.56, Maryland Medicaid Autism Waiver requirements, and all applicable standards.</p>
-                  }
-                  details={
-                    <>
-                      <p>BeeZee Cares Inc. operates in full alignment with:</p>
-                      <ul>
-                        <li>COMAR 10.09.56</li>
-                        <li>Maryland Medicaid Autism Waiver requirements</li>
-                        <li>Incident reporting and risk management standards</li>
-                        <li>Documentation and billing integrity requirements</li>
-                      </ul>
-                    </>
-                  }
-                />
-              </div>
-              <div className="compliance-card reveal" ref={addToRefs}>
-                <div className="compliance-icon">
-                  <FaAward />
-                </div>
-                <h3>Quality Assurance</h3>
-                <CollapsibleSection
-                  summary={
-                    <p>Our quality framework includes ongoing supervision, incident tracking, policy-driven service delivery, and continuous improvement.</p>
-                  }
-                  details={
-                    <>
-                      <p>Our quality framework includes:</p>
-                      <ul>
-                        <li>Ongoing supervision and performance monitoring</li>
-                        <li>Incident tracking and corrective action procedures</li>
-                        <li>Policy-driven service delivery</li>
-                        <li>Continuous quality improvement review</li>
-                      </ul>
-                    </>
-                  }
-                />
-              </div>
+              ))}
             </div>
           </section>
 
-          {/* Health, Safety & Risk Management */}
           <section className="content-section">
-            <h2 className="text-center reveal" ref={addToRefs}>
-              Health, Safety & Risk Management
-            </h2>
-            <div className="safety-content reveal" ref={addToRefs}>
-              <h3>Safety First</h3>
-              <CollapsibleSection
-                summary={
-                  <p>
-                    BeeZee Cares Inc. prioritizes participant health and safety through comprehensive incident reporting, 
-                    emergency protocols, prevention training, and clear escalation pathways. All staff are trained on 
-                    mandatory reporting and ethical responsibilities.
-                  </p>
-                }
-                details={
-                  <>
-                    <p>
-                      BeeZee Cares Inc. prioritizes participant health and safety through:
-                    </p>
-                    <ul className="safety-list">
-                      <li><FaCheckCircle className="list-icon" /> Incident reporting and response procedures</li>
-                      <li><FaCheckCircle className="list-icon" /> Emergency preparedness protocols</li>
-                      <li><FaCheckCircle className="list-icon" /> Abuse and neglect prevention training</li>
-                      <li><FaCheckCircle className="list-icon" /> Clear escalation and notification pathways</li>
-                    </ul>
-                    <p className="safety-note">
-                      All staff are trained on mandatory reporting and ethical responsibilities.
-                    </p>
-                  </>
-                }
-              />
+            <div className="content-grid">
+              <div className="content-text reveal" ref={addToRefs}>
+                <h2>Partnering with Families and Professionals</h2>
+                <p>
+                  We believe lasting outcomes are achieved through collaboration. BeeZee Cares works alongside
+                  families, caregivers, therapists, mental health professionals, educators, healthcare providers,
+                  behavior analysts, advocates, and community organizations to provide coordinated,
+                  person-centered support.
+                </p>
+                <p>
+                  Through every program and partnership, we strive to promote dignity, independence, health,
+                  safety, inclusion, and meaningful participation in community life.
+                </p>
+              </div>
+              <div className="content-text reveal" ref={addToRefs}>
+                <ul className="partnership-list">
+                  {partnershipCommitments.map((item) => (
+                    <li key={item}>
+                      <FaCheckCircle className="list-icon-static" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
 
           <section className="content-section cta-box">
-            <h2>Ready to Learn More?</h2>
-            <p>Contact us today to discuss how we can support you or your loved ones.</p>
+            <h2>Build Inclusive Communities With Us</h2>
+            <p>
+              Together, these values guide every decision we make, every partnership we build, and every service
+              we provide.
+            </p>
             <div className="cta-buttons">
-              <Link to="/contact" className="btn btn-primary">
-                Contact Us
+              <Link to="/eligibility" className="btn btn-primary">
+                Partner With Us
               </Link>
-              <Link to="/eligibility" className="btn btn-secondary">
-                Check Eligibility
+              <Link to="/contact" className="btn btn-secondary">
+                Contact Us
               </Link>
             </div>
           </section>

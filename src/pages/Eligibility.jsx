@@ -1,8 +1,93 @@
 import { useEffect, useRef } from 'react'
-import { FaCheckCircle, FaFileAlt, FaHandshake, FaQuestionCircle, FaPhone, FaEnvelope, FaClipboardList, FaUserCheck, FaMapMarkerAlt, FaCalendarCheck } from 'react-icons/fa'
+import {
+  FaBriefcase,
+  FaCheckCircle,
+  FaEnvelope,
+  FaHandshake,
+  FaHeart,
+  FaUsers
+} from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import './PageStyles.css'
 import './Eligibility.css'
+
+const collaborationGroups = [
+  {
+    title: 'Clinical & Therapy Partners',
+    items: [
+      'Occupational Therapists (OTs)',
+      'Speech-Language Pathologists (SLPs)',
+      'Physical Therapists (PTs)',
+      'Board Certified Behavior Analysts (BCBAs)',
+      'Psychologists, Social Workers, and Professional Counselors'
+    ]
+  },
+  {
+    title: 'Education & Health Partners',
+    items: [
+      'Special Education Teachers and IEP Advocates',
+      'Healthcare Providers',
+      'Universities and Researchers',
+      'Schools, Libraries, and Faith Communities'
+    ]
+  },
+  {
+    title: 'Community & Support Partners',
+    items: [
+      'Businesses, Foundations, and Corporate Sponsors',
+      'Community Organizations',
+      'Volunteers and Individuals'
+    ]
+  }
+]
+
+const involvementWays = [
+  'Partnering on community initiatives',
+  'Sharing your professional expertise or services',
+  'Leading workshops or educational programs',
+  'Sponsoring programs or events',
+  'Volunteering your time and talents',
+  'Donating equipment, materials, or other needed resources',
+  'Making a financial contribution',
+  'Connecting us with new opportunities and community partners'
+]
+
+const workAreas = [
+  'Therapy Services (Occupational, Speech, Physical, and Mental Health)',
+  'Behavioral Health and Applied Behavior Analysis (BCBAs and related professionals)',
+  'Education and Family Support (Special Education, IEP Advocacy, Training)',
+  'Direct Support and Respite Services',
+  'Clinical Supervision and Program Coordination',
+  'Administrative, Operations, and Community Engagement',
+  'Consulting, Training, and Research'
+]
+
+const cards = [
+  {
+    title: 'Partner',
+    description: 'Collaborate on community initiatives and inclusive programs.',
+    icon: <FaHandshake />,
+    color: 'purple'
+  },
+  {
+    title: 'Volunteer',
+    description: 'Share your time, talent, and care at events and programs.',
+    icon: <FaUsers />,
+    color: 'green'
+  },
+  {
+    title: 'Support',
+    description: 'Sponsor programs, donate resources, or make a financial contribution.',
+    icon: <FaHeart />,
+    color: 'purple'
+  },
+  {
+    title: 'Work With Us',
+    description: 'Express interest in future employment, consulting, or contractor opportunities.',
+    icon: <FaBriefcase />,
+    color: 'green'
+  }
+]
 
 const Eligibility = () => {
   const revealRefs = useRef([])
@@ -36,75 +121,40 @@ const Eligibility = () => {
     }
   }
 
-  const eligibilityCriteria = [
-    {
-      title: 'Age Requirements',
-      description: 'Services are available to individuals who meet age-specific eligibility criteria.',
-      icon: <FaUserCheck />,
-      color: 'purple'
-    },
-    {
-      title: 'Residency',
-      description: 'Must be a resident of the service area we cover.',
-      icon: <FaMapMarkerAlt />,
-      color: 'green'
-    },
-    {
-      title: 'Need Assessment',
-      description: 'An assessment will be conducted to determine specific care needs and service eligibility.',
-      icon: <FaClipboardList />,
-      color: 'purple'
-    },
-    {
-      title: 'Documentation',
-      description: 'Certain documentation may be required to verify eligibility and need for services.',
-      icon: <FaFileAlt />,
-      color: 'green'
-    }
-  ]
-
-  const referralProcess = [
-    {
-      step: 1,
-      title: 'Initial Contact',
-      description: 'Reach out to us via phone, email, or our contact form to begin the process.',
-      icon: <FaPhone />
-    },
-    {
-      step: 2,
-      title: 'Assessment',
-      description: 'We will conduct a comprehensive assessment to understand your needs and eligibility.',
-      icon: <FaClipboardList />
-    },
-    {
-      step: 3,
-      title: 'Service Planning',
-      description: 'Together, we will develop a personalized care plan tailored to your specific requirements.',
-      icon: <FaCalendarCheck />
-    },
-    {
-      step: 4,
-      title: 'Service Delivery',
-      description: 'Once approved, services will begin according to your personalized care plan.',
-      icon: <FaCheckCircle />
-    }
-  ]
-
   return (
     <div className="page eligibility-page">
       <div className="page-content">
         <div className="container">
           <section className="content-section">
-            <h1 className="page-title">Eligibility & Referrals</h1>
-            <p className="page-subtitle-text">Understanding eligibility requirements and the referral process</p>
+            <h1 className="page-title">Get Involved & Partner With Us</h1>
+            <p className="page-subtitle-text">Building an ecosystem of support.</p>
           </section>
 
-          {/* Eligibility Cards Grid */}
+          <section className="content-section help-section reveal" ref={addToRefs}>
+            <div className="help-card">
+              <div className="help-icon-wrapper">
+                <FaUsers />
+              </div>
+              <div className="help-content">
+                <h2>Creating Inclusive Communities Takes All of Us</h2>
+                <p>
+                  BeeZee Cares brings together individuals, families, professionals, businesses, educational
+                  institutions, and community organizations to expand opportunities for people with disabilities
+                  and their families.
+                </p>
+                <p>
+                  Through collaborative relationships, we are building an ecosystem of support that promotes
+                  learning, independence, inclusion, and lifelong well-being.
+                </p>
+              </div>
+            </div>
+          </section>
+
           <section className="content-section eligibility-cards-section">
             <div className="eligibility-grid">
-              {eligibilityCriteria.map((item, index) => (
-                <div 
-                  key={index} 
+              {cards.map((item, index) => (
+                <div
+                  key={item.title}
                   className={`eligibility-card reveal neu-card-${item.color}`}
                   ref={addToRefs}
                   style={{ animationDelay: `${index * 0.1}s` }}
@@ -120,91 +170,97 @@ const Eligibility = () => {
             </div>
           </section>
 
-          {/* Help Section */}
-          <section className="content-section help-section reveal" ref={addToRefs}>
-            <div className="help-card">
-              <div className="help-icon-wrapper">
-                <FaQuestionCircle />
-              </div>
-              <div className="help-content">
-                <h2>Not Sure if You're Eligible?</h2>
-                <p>
-                  Don't worry! Our team is here to help you understand the eligibility requirements 
-                  and guide you through the process. Contact us today for a free consultation.
-                </p>
-                <Link to="/contact" className="btn btn-primary">
-                  <FaEnvelope className="btn-icon-left" />
-                  <span>Contact Us for More Information</span>
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* Referral Process Section */}
           <section className="content-section referral-section">
             <div className="section-header reveal" ref={addToRefs}>
-              <h2>Referral Process</h2>
+              <h2>We Welcome Collaboration With</h2>
               <p>
-                We accept referrals from various sources including individuals, family members, 
-                healthcare providers, and community organizations. Our referral process is designed 
-                to be straightforward and supportive.
+                Families, therapists, educators, healthcare providers, behavioral and mental health professionals,
+                advocates, and community partners all help strengthen the support system.
               </p>
             </div>
 
-            <div className="referral-steps">
-              {referralProcess.map((step, index) => (
-                <div 
-                  key={index} 
-                  className="referral-step reveal"
+            <div className="collaboration-groups">
+              {collaborationGroups.map((group) => (
+                <div
+                  key={group.title}
+                  className="collaboration-group reveal"
                   ref={addToRefs}
-                  style={{ animationDelay: `${index * 0.15}s` }}
                 >
-                  <div className="step-number-wrapper">
-                    <div className="step-number">{step.step}</div>
-                    <div className="step-icon">{step.icon}</div>
-                    {index < referralProcess.length - 1 && (
-                      <div className="step-connector"></div>
-                    )}
+                  <div className="collaboration-group-header">
+                    <FaHandshake className="collaboration-icon" />
+                    <h3>{group.title}</h3>
                   </div>
-                  <div className="step-content">
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </div>
+                  <ul className="collaboration-list">
+                    {group.items.map((item) => (
+                      <li key={item}>
+                        <FaCheckCircle className="list-icon-static" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* How to Make Referral */}
           <section className="content-section referral-info-section reveal" ref={addToRefs}>
             <div className="referral-info-card">
               <div className="referral-info-icon">
-                <FaHandshake />
+                <FaHeart />
               </div>
               <div className="referral-info-content">
-                <h3>How to Make a Referral</h3>
-                <p>
-                  Referrals can be made by calling our office, sending an email, or filling out 
-                  our contact form. Our intake team will guide you through the process and answer 
-                  any questions you may have.
-                </p>
-                <p>
-                  We understand that seeking care services can be overwhelming, and we're committed 
-                  to making the process as smooth and supportive as possible.
-                </p>
+                <h3>Ways to Get Involved</h3>
+                <p>You can support BeeZee Cares by:</p>
+                <ul className="involvement-list">
+                  {involvementWays.map((item) => (
+                    <li key={item}>
+                      <FaCheckCircle className="list-icon-static" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </section>
 
-          {/* CTA Section */}
+          <section className="content-section referral-info-section reveal" ref={addToRefs}>
+            <div className="referral-info-card">
+              <div className="referral-info-icon">
+                <FaBriefcase />
+              </div>
+              <div className="referral-info-content">
+                <h3>Work With Us</h3>
+                <p>
+                  Join a team dedicated to strengthening families, promoting inclusion, and expanding
+                  opportunities for individuals with disabilities. As BeeZee Cares grows, we welcome interest
+                  from compassionate, mission-driven professionals, service providers, and community leaders.
+                </p>
+                <ul className="involvement-list">
+                  {workAreas.map((item) => (
+                    <li key={item}>
+                      <FaCheckCircle className="list-icon-static" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
           <section className="content-section cta-section-eligibility reveal" ref={addToRefs}>
             <div className="cta-card">
-              <h2>Ready to Get Started?</h2>
-              <p>Contact us today to begin the eligibility and referral process.</p>
+              <h2>Together, We Can Create Lasting Opportunities</h2>
+              <p>
+                Partner with us, volunteer, support our mission, or express your interest in future opportunities.
+              </p>
               <div className="cta-buttons-eligibility">
                 <Link to="/contact" className="btn btn-primary">
                   <FaEnvelope className="btn-icon-left" />
-                  <span>Contact Us Now</span>
+                  <span>Partner With Us</span>
+                </Link>
+                <Link to="/contact" className="btn btn-secondary">
+                  <FaEnvelope className="btn-icon-left" />
+                  <span>Express Your Interest</span>
                 </Link>
               </div>
             </div>

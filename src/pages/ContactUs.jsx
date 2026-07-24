@@ -1,24 +1,52 @@
 import { useState } from 'react'
-import { FaMapMarkerAlt, FaPhone, FaEnvelope, FaClock, FaPaperPlane, FaUser, FaComment, FaCheckCircle } from 'react-icons/fa'
+import {
+  FaCheckCircle,
+  FaClock,
+  FaComment,
+  FaEnvelope,
+  FaGlobe,
+  FaInfoCircle,
+  FaPaperPlane,
+  FaPhone,
+  FaUser
+} from 'react-icons/fa'
 import './PageStyles.css'
 import './ContactUs.css'
 
-const ContactUs = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: ''
-  })
+const contactReasons = [
+  'Autism Waiver Services',
+  'BeeZee Sensory Gym',
+  'Therapy Services',
+  'Family or Caregiver Support',
+  'Community Partnership',
+  'Employment or Career Opportunities',
+  'Volunteer Opportunities',
+  'Training or Educational Programs',
+  'Sponsorships or Organizational Support',
+  'General Inquiry'
+]
 
+const initialFormData = {
+  name: '',
+  email: '',
+  phone: '',
+  reason: '',
+  message: '',
+  preferredContact: '',
+  consent: false
+}
+
+const ContactUs = () => {
+  const [formData, setFormData] = useState(initialFormData)
   const [submitted, setSubmitted] = useState(false)
   const [focused, setFocused] = useState('')
 
   const handleChange = (e) => {
+    const { checked, name, type, value } = e.target
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: type === 'checkbox' ? checked : value
     })
   }
 
@@ -36,13 +64,7 @@ const ContactUs = () => {
     setSubmitted(true)
     setTimeout(() => {
       setSubmitted(false)
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: ''
-      })
+      setFormData(initialFormData)
     }, 4000)
   }
 
@@ -51,12 +73,19 @@ const ContactUs = () => {
       <div className="page-header">
         <div className="container">
           <h1>Contact Us</h1>
-          <p className="page-subtitle">BeeZee Cares Inc. - Maryland Autism Waiver Provider</p>
+          <p className="page-subtitle">We Would Love to Hear From You</p>
         </div>
       </div>
 
       <div className="page-content">
         <div className="container">
+          <div className="contact-intro">
+            <p>
+              Whether you're looking for services, interested in partnering with us, exploring employment
+              opportunities, or simply want to learn more about BeeZee Cares, we're here to help.
+            </p>
+          </div>
+
           <div className="contact-layout">
             <div className="contact-info-section">
               <div className="contact-info-cards">
@@ -66,7 +95,7 @@ const ContactUs = () => {
                   </div>
                   <div>
                     <h3>Phone</h3>
-                    <p>443-630-1593</p>
+                    <p>(443) 630-1593</p>
                   </div>
                   <div className="card-glow"></div>
                 </div>
@@ -81,6 +110,41 @@ const ContactUs = () => {
                   </div>
                   <div className="card-glow"></div>
                 </div>
+
+                <div className="contact-info-card reveal">
+                  <div className="contact-icon green">
+                    <FaGlobe />
+                  </div>
+                  <div>
+                    <h3>Website</h3>
+                    <p>www.beezeecares.com</p>
+                  </div>
+                  <div className="card-glow"></div>
+                </div>
+
+                <div className="contact-info-card reveal">
+                  <div className="contact-icon purple">
+                    <FaClock />
+                  </div>
+                  <div>
+                    <h3>Response Time</h3>
+                    <p>We strive to respond to all inquiries within 2-3 business days.</p>
+                  </div>
+                  <div className="card-glow"></div>
+                </div>
+              </div>
+
+              <div className="privacy-note-card">
+                <FaInfoCircle className="privacy-note-icon" />
+                <div>
+                  <h3>Before You Submit</h3>
+                  <p>
+                    To help protect your privacy, please do not include confidential medical information,
+                    behavioral health information, financial information, Social Security numbers, insurance
+                    information, or other personally identifiable information when submitting a general inquiry
+                    through this website.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -89,16 +153,16 @@ const ContactUs = () => {
                 <div className="form-icon-wrapper">
                   <FaPaperPlane />
                 </div>
-                <h2>Send us a Message</h2>
+                <h2>How Can We Help You?</h2>
               </div>
-              
+
               {submitted ? (
                 <div className="success-message">
                   <div className="success-icon-wrapper">
                     <FaCheckCircle />
                   </div>
                   <h3>Message Sent!</h3>
-                  <p>Thank you! Your message has been sent successfully. We'll get back to you soon.</p>
+                  <p>Thank you. A member of our team will contact you directly if additional information is needed.</p>
                   <div className="success-particles">
                     <span></span>
                     <span></span>
@@ -112,7 +176,7 @@ const ContactUs = () => {
                   <div className="form-group">
                     <div className={`input-wrapper ${focused === 'name' ? 'focused' : ''} ${formData.name ? 'filled' : ''}`}>
                       <FaUser className="input-icon" />
-                      <label htmlFor="name">Full Name *</label>
+                      <label htmlFor="name">Name *</label>
                       <input
                         type="text"
                         id="name"
@@ -122,7 +186,7 @@ const ContactUs = () => {
                         onFocus={() => handleFocus('name')}
                         onBlur={handleBlur}
                         required
-                        placeholder="Enter your full name"
+                        placeholder="Enter your name"
                       />
                       <div className="input-line"></div>
                     </div>
@@ -131,7 +195,7 @@ const ContactUs = () => {
                   <div className="form-group">
                     <div className={`input-wrapper ${focused === 'email' ? 'focused' : ''} ${formData.email ? 'filled' : ''}`}>
                       <FaEnvelope className="input-icon" />
-                      <label htmlFor="email">Email Address *</label>
+                      <label htmlFor="email">Email *</label>
                       <input
                         type="email"
                         id="email"
@@ -150,7 +214,7 @@ const ContactUs = () => {
                   <div className="form-group">
                     <div className={`input-wrapper ${focused === 'phone' ? 'focused' : ''} ${formData.phone ? 'filled' : ''}`}>
                       <FaPhone className="input-icon" />
-                      <label htmlFor="phone">Phone Number</label>
+                      <label htmlFor="phone">Phone (optional)</label>
                       <input
                         type="tel"
                         id="phone"
@@ -166,20 +230,23 @@ const ContactUs = () => {
                   </div>
 
                   <div className="form-group">
-                    <div className={`input-wrapper ${focused === 'subject' ? 'focused' : ''} ${formData.subject ? 'filled' : ''}`}>
+                    <div className={`input-wrapper select-wrapper ${focused === 'reason' ? 'focused' : ''} ${formData.reason ? 'filled' : ''}`}>
                       <FaComment className="input-icon" />
-                      <label htmlFor="subject">Subject *</label>
-                      <input
-                        type="text"
-                        id="subject"
-                        name="subject"
-                        value={formData.subject}
+                      <label htmlFor="reason">Reason for Contact *</label>
+                      <select
+                        id="reason"
+                        name="reason"
+                        value={formData.reason}
                         onChange={handleChange}
-                        onFocus={() => handleFocus('subject')}
+                        onFocus={() => handleFocus('reason')}
                         onBlur={handleBlur}
                         required
-                        placeholder="What is this regarding?"
-                      />
+                      >
+                        <option value="">Select a reason</option>
+                        {contactReasons.map((reason) => (
+                          <option key={reason} value={reason}>{reason}</option>
+                        ))}
+                      </select>
                       <div className="input-line"></div>
                     </div>
                   </div>
@@ -202,6 +269,48 @@ const ContactUs = () => {
                       <div className="input-line"></div>
                     </div>
                   </div>
+
+                  <fieldset className="form-choice-group" aria-labelledby="preferred-contact-label">
+                    <legend id="preferred-contact-label" className="choice-group-label">
+                      Preferred Method of Contact *
+                    </legend>
+                    <div className="choice-options">
+                      <label className="choice-option">
+                        <input
+                          type="radio"
+                          name="preferredContact"
+                          value="Email"
+                          checked={formData.preferredContact === 'Email'}
+                          onChange={handleChange}
+                          required
+                        />
+                        <span>Email</span>
+                      </label>
+                      <label className="choice-option">
+                        <input
+                          type="radio"
+                          name="preferredContact"
+                          value="Phone"
+                          checked={formData.preferredContact === 'Phone'}
+                          onChange={handleChange}
+                        />
+                        <span>Phone</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <label className="consent-checkbox">
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      checked={formData.consent}
+                      onChange={handleChange}
+                      required
+                    />
+                    <span>
+                      I understand that this form should not be used to submit confidential or sensitive personal information.
+                    </span>
+                  </label>
 
                   <button type="submit" className="btn btn-primary btn-submit btn-full">
                     <span>Send Message</span>

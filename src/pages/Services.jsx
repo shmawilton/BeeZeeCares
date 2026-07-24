@@ -1,7 +1,144 @@
-import { FaCheckCircle, FaUsers, FaShieldAlt, FaHandshake, FaClipboardList, FaHeart, FaHome, FaStar, FaBed } from 'react-icons/fa'
+import {
+  FaBed,
+  FaCheckCircle,
+  FaClipboardList,
+  FaHandshake,
+  FaHeart,
+  FaStar,
+  FaUsers
+} from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import Accordion from '../components/Accordion'
 import './PageStyles.css'
+
+const iissFocusAreas = [
+  'Communication and social development',
+  'Adaptive and daily living skills',
+  'Positive behavior support',
+  'Emotional regulation',
+  'Community participation',
+  "Individualized goals identified in the participant's service plan"
+]
+
+const respiteBenefits = [
+  'Reduce caregiver stress',
+  'Promote family stability',
+  'Support caregiver well-being',
+  'Provide meaningful activities for participants',
+  'Strengthen long-term caregiving capacity'
+]
+
+const programCards = [
+  {
+    title: 'BeeZee Sensory Gym: Our Flagship Community Partner',
+    description:
+      'Many BeeZee Cares programs and events are hosted through our close partnership with BeeZee Sensory Gym, an inclusive recreational and educational space designed to support individuals of all abilities and their families.',
+    icon: <FaHeart />,
+    color: 'purple'
+  },
+  {
+    title: 'Special Olympics Maryland: Young Athletes Program',
+    description:
+      'BeeZee Cares, in partnership with BeeZee Sensory Gym and Special Olympics Maryland, has proudly hosted the Young Athletes Program for children ages 2-7 with and without intellectual disabilities.',
+    icon: <FaStar />,
+    color: 'green'
+  },
+  {
+    title: 'Young Engineers STEM Academy',
+    description:
+      'BeeZee Cares and BeeZee Sensory Gym are partnering with Young Engineers STEM Academy to bring hands-on mechanics, engineering, robotics, coding, and LEGO engineering experiences to children in our community.',
+    icon: <FaClipboardList />,
+    color: 'purple'
+  }
+]
+
+const youngAthletesOutcomes = [
+  'Motor skills',
+  'Social and emotional skills',
+  'Early learning skills',
+  'Sports readiness',
+  'Self-confidence',
+  'Teamwork',
+  'Acceptance and inclusion'
+]
+
+const faqItems = [
+  {
+    title: 'Is BeeZee Cares a nonprofit organization?',
+    content:
+      'Yes. BeeZee Cares Inc. is incorporated in Maryland as a nonprofit, nonstock corporation. We are currently pursuing federal tax-exempt recognition under Section 501(c)(3) of the Internal Revenue Code.'
+  },
+  {
+    title: 'What services does BeeZee Cares provide?',
+    content:
+      'BeeZee Cares provides person-centered services, educational workshops, inclusive community programs, family support initiatives, and strategic partnerships that promote independence, inclusion, and community participation. We are also in the process of becoming an approved Maryland Autism Waiver provider. Program availability may vary as new services and partnerships are introduced.'
+  },
+  {
+    title: 'Am I eligible for all BeeZee Cares programs?',
+    content:
+      'No. Eligibility varies by program. Some programs are open to the community, while others have specific eligibility requirements or are supported through state or grant funding. Please refer to the individual program description or contact us for eligibility information.'
+  },
+  {
+    title: 'Who is eligible for Maryland Autism Waiver services?',
+    content:
+      "Maryland Autism Waiver services are available only to individuals enrolled in the Maryland Autism Waiver Program. Services are provided in accordance with each participant's approved Individualized Service Plan (ISP) and applicable Maryland program requirements."
+  },
+  {
+    title: 'Is BeeZee Cares currently accepting Autism Waiver referrals?',
+    content:
+      'BeeZee Cares is currently completing the approval process to become a Maryland Autism Waiver provider. Once approved, referral and enrollment information will be available on our website.'
+  },
+  {
+    title: 'Where are BeeZee Cares programs located?',
+    content:
+      'Many BeeZee Cares programs, workshops, and community events are hosted through our partnership with BeeZee Sensory Gym. Additional programs may be offered at partner locations throughout the community.'
+  },
+  {
+    title: 'Is BeeZee Cares the same organization as BeeZee Sensory Gym?',
+    content:
+      "No. BeeZee Cares Inc. and BeeZee Sensory Gym are separate organizations that work closely together. BeeZee Sensory Gym serves as BeeZee Cares' flagship community partner, and many BeeZee Cares programs and events are hosted there."
+  },
+  {
+    title: 'Does BeeZee Cares collaborate with therapists and other professionals?',
+    content:
+      'Yes. BeeZee Cares welcomes interdisciplinary partnerships with occupational therapists, speech-language pathologists, physical therapists, BCBAs, psychologists, social workers, counselors, educators, healthcare providers, researchers, and other professionals who share our commitment to supporting individuals with disabilities and their families.'
+  },
+  {
+    title: 'How can I support BeeZee Cares?',
+    content:
+      'You can support BeeZee Cares by volunteering, sponsoring programs or events, donating goods or services, sharing professional expertise, forming community partnerships, or making financial contributions. Please contact us if you have questions about our current federal tax status or ways to support our mission.'
+  },
+  {
+    title: 'How can I volunteer?',
+    content:
+      'Volunteer opportunities vary throughout the year and may include assisting with community events, educational programs, adaptive recreation, family activities, and outreach initiatives. Professionals who wish to share their expertise through workshops, training, mentoring, or collaborative programming are encouraged to connect with us.'
+  },
+  {
+    title: 'How can my organization partner with BeeZee Cares?',
+    content:
+      'We collaborate with healthcare providers, therapy practices, schools, libraries, universities, disability organizations, businesses, faith communities, government agencies, nonprofit organizations, and other community groups that share our commitment to inclusion and community engagement.'
+  },
+  {
+    title: 'How can I work with BeeZee Cares?',
+    content:
+      'As BeeZee Cares continues to grow, employment, consulting, and contractor opportunities may become available in therapy, behavioral and mental health, education, direct support, program coordination, administration, training, and community engagement. Contact us to express your interest.'
+  },
+  {
+    title: 'How do I find out if a program is currently available?',
+    content:
+      'Program availability may change as BeeZee Cares expands its services and partnerships. Please contact us or visit the individual program page for the most current information about services, events, and enrollment.'
+  },
+  {
+    title: 'How can I contact BeeZee Cares?',
+    content:
+      "We'd be happy to answer your questions about our programs, partnerships, employment opportunities, volunteer opportunities, or community initiatives. Visit our Contact Us page or reach out by phone or email, and a member of our team will be glad to assist you."
+  },
+  {
+    title: 'How can I stay informed about new programs and events?',
+    content:
+      'Subscribe to our mailing list or follow BeeZee Cares on social media to receive updates about new programs, events, partnerships, volunteer opportunities, and community initiatives.'
+  }
+]
 
 const Services = () => {
   return (
@@ -9,11 +146,28 @@ const Services = () => {
       <div className="page-content">
         <div className="container">
           <section className="content-section">
-            <h1 className="page-title">Our Services</h1>
-            <p className="page-subtitle-text">Maryland Autism Waiver Services</p>
+            <h1 className="page-title">Programs & Services</h1>
+            <p className="page-subtitle-text">
+              Person-centered services, educational opportunities, inclusive community programs, and strategic partnerships.
+            </p>
           </section>
 
-          {/* IISS Services */}
+          <section className="content-section">
+            <div className="service-detail-card">
+              <div className="service-detail-header">
+                <div className="service-detail-icon purple">
+                  <FaHandshake />
+                </div>
+                <h2>Maryland Autism Waiver Services: Coming Soon</h2>
+              </div>
+              <p>
+                BeeZee Cares is currently in the process of becoming an approved provider for the Maryland Autism
+                Waiver. Once approved, we will provide high-quality, person-centered services in accordance with
+                Maryland Autism Waiver requirements.
+              </p>
+            </div>
+          </section>
+
           <section className="content-section">
             <div className="service-detail-card">
               <div className="service-detail-header">
@@ -23,26 +177,21 @@ const Services = () => {
                 <h2>Individualized Intensive Support Services (IISS)</h2>
               </div>
               <p>
-                IISS services are designed to support individuals who require intensive, structured assistance 
-                to address behavioral, emotional, or functional needs that impact daily living.
+                Individualized Intensive Support Services help participants develop the skills needed to increase
+                independence, improve daily functioning, and participate more fully at home and in the community.
               </p>
-              <h3>Services may include:</h3>
+              <h3>Services may focus on:</h3>
               <ul className="service-features">
-                <li><FaCheckCircle className="list-icon" /> Skill-building and functional support aligned with the ISP</li>
-                <li><FaCheckCircle className="list-icon" /> Behavioral support strategies implemented under approved plans</li>
-                <li><FaCheckCircle className="list-icon" /> Emotional regulation and coping support</li>
-                <li><FaCheckCircle className="list-icon" /> Crisis prevention and stabilization</li>
-                <li><FaCheckCircle className="list-icon" /> Caregiver coaching and support</li>
-                <li><FaCheckCircle className="list-icon" /> Coordination with Service Coordinators and other providers</li>
+                {iissFocusAreas.map((item) => (
+                  <li key={item}>
+                    <FaCheckCircle className="list-icon" />
+                    {item}
+                  </li>
+                ))}
               </ul>
-              <p className="service-note">
-                All IISS services are delivered by trained staff under qualified supervision, with documentation 
-                maintained in compliance with waiver requirements.
-              </p>
             </div>
           </section>
 
-          {/* Respite Services */}
           <section className="content-section">
             <div className="service-detail-card">
               <div className="service-detail-header">
@@ -52,81 +201,86 @@ const Services = () => {
                 <h2>Respite Services</h2>
               </div>
               <p>
-                Respite services provide temporary relief to caregivers while ensuring the individual receives 
-                safe, appropriate, and engaging care.
+                Respite Services provide temporary relief for parents and caregivers while ensuring participants
+                receive safe, engaging, respectful, and developmentally appropriate care.
               </p>
-              <h3>Respite supports may include:</h3>
+              <h3>Respite services help:</h3>
               <ul className="service-features">
-                <li><FaCheckCircle className="list-icon" /> In-home or community-based supervision</li>
-                <li><FaCheckCircle className="list-icon" /> Assistance with daily routines and activities</li>
-                <li><FaCheckCircle className="list-icon" /> Support that maintains continuity of care and safety</li>
-                <li><FaCheckCircle className="list-icon" /> Flexible scheduling based on family needs and ISP authorization</li>
+                {respiteBenefits.map((item) => (
+                  <li key={item}>
+                    <FaCheckCircle className="list-icon" />
+                    {item}
+                  </li>
+                ))}
               </ul>
               <p className="service-note">
-                Respite staff are trained to maintain consistency, dignity, and structure.
+                All Autism Waiver services will be provided in accordance with each participant's approved
+                Individualized Service Plan (ISP) and applicable Maryland Autism Waiver requirements.
               </p>
             </div>
           </section>
 
-          {/* FAQ Section */}
+          <section className="content-section services-grid-section">
+            <h2 className="text-center">Community Programs & Partnerships</h2>
+            <p className="intro-text">
+              BeeZee Cares collaborates with therapists, educators, healthcare providers, advocates, and community
+              organizations to expand access to meaningful learning, recreation, support, and inclusion.
+            </p>
+            <div className="services-grid">
+              {programCards.map((program) => (
+                <div className="service-card" key={program.title}>
+                  <div className={`service-icon-box ${program.color}`}>
+                    {program.icon}
+                  </div>
+                  <h3>{program.title}</h3>
+                  <p>{program.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
           <section className="content-section">
-            <h2 className="text-center">
-              Frequently Asked Questions
-            </h2>
+            <div className="info-box">
+              <FaUsers className="info-icon" />
+              <div>
+                <h3>Young Athletes Program Outcomes</h3>
+                <p>
+                  Young Athletes introduces children to fundamental movement and sports skills through fun,
+                  developmentally appropriate activities while encouraging families and communities to celebrate
+                  inclusion from an early age.
+                </p>
+                <ul className="service-features">
+                  {youngAthletesOutcomes.map((item) => (
+                    <li key={item}>
+                      <FaCheckCircle className="list-icon" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section className="content-section">
+            <h2 className="text-center">Frequently Asked Questions</h2>
             <div className="faq-section">
-              <Accordion title="What services does BeeZee Cares provide?">
-                <p>
-                  We provide Individualized Intensive Support Services (IISS) and Respite services to children 
-                  and youth enrolled in the Maryland Autism Waiver. All services are delivered in accordance with 
-                  COMAR 10.09.56 and individual service plans.
-                </p>
-              </Accordion>
-              <Accordion title="How do I know if I'm eligible for services?">
-                <p>
-                  Services are available to children and youth enrolled in the Maryland Autism Waiver who have 
-                  been authorized for IISS and/or Respite services in their Individualized Service Plan (ISP). 
-                  Contact us for more information about eligibility.
-                </p>
-              </Accordion>
-              <Accordion title="How are services initiated?">
-                <p>
-                  Services are initiated through Service Coordination following authorization in the individual's 
-                  ISP. Our team works closely with Service Coordinators, families, and other providers to ensure 
-                  coordinated care.
-                </p>
-              </Accordion>
-              <Accordion title="Are your staff members qualified and supervised?">
-                <p>
-                  Yes, all direct support staff receive orientation, training, and ongoing supervision. 
-                  Supervisors meet qualification requirements under COMAR 10.09.56. Background checks, 
-                  credential verification, and training records are maintained.
-                </p>
-              </Accordion>
-              <Accordion title="What areas do you serve?">
-                <p>
-                  We serve children and youth enrolled in the Maryland Autism Waiver throughout Maryland. 
-                  Please contact us to confirm service availability in your area.
-                </p>
-              </Accordion>
-              <Accordion title="How do you ensure quality and compliance?">
-                <p>
-                  BeeZee Cares operates in full alignment with COMAR 10.09.56 and Maryland Medicaid Autism Waiver 
-                  requirements. Our quality framework includes ongoing supervision, incident tracking, policy-driven 
-                  service delivery, and continuous quality improvement review.
-                </p>
-              </Accordion>
+              {faqItems.map((item, index) => (
+                <Accordion key={item.title} title={item.title} defaultOpen={index === 0}>
+                  <p>{item.content}</p>
+                </Accordion>
+              ))}
             </div>
           </section>
 
           <section className="content-section cta-box">
-            <h2>Interested in Our Services?</h2>
-            <p>Contact us today to learn more about how we can support you or your loved ones.</p>
+            <h2>Learn More About Autism Waiver Services</h2>
+            <p>Contact us to ask about programs, partnerships, service availability, or community initiatives.</p>
             <div className="cta-buttons">
               <Link to="/contact" className="btn btn-primary">
                 Contact Us
               </Link>
               <Link to="/eligibility" className="btn btn-secondary">
-                Check Eligibility
+                Partner With Us
               </Link>
             </div>
           </section>
