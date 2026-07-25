@@ -4,7 +4,6 @@ import {
   FaClock,
   FaComment,
   FaEnvelope,
-  FaGlobe,
   FaInfoCircle,
   FaPaperPlane,
   FaPhone,
@@ -40,6 +39,8 @@ const ContactUs = () => {
   const [formData, setFormData] = useState(initialFormData)
   const [submitted, setSubmitted] = useState(false)
   const [focused, setFocused] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleChange = (e) => {
     const { checked, name, type, value } = e.target
@@ -58,14 +59,46 @@ const ContactUs = () => {
     setFocused('')
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData(initialFormData)
-    }, 4000)
+    setLoading(true)
+    setError('')
+    
+    try {
+      // Check if online
+      if (!navigator.onLine) {
+        throw new Error('No internet connection')
+      }
+
+      const response = await fetch('http://localhost:5000/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+
+      const data = await response.json()
+
+      if (response.ok) {
+        setSubmitted(true)
+        setTimeout(() => {
+          setSubmitted(false)
+          setFormData(initialFormData)
+        }, 4000)
+      } else {
+        setError('Failed to send message. Please try again.')
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error)
+      if (error.message === 'No internet connection' || !navigator.onLine) {
+        setError('Please check your internet connection and try again.')
+      } else {
+        setError('Failed to send message. Please check your internet connection and try again.')
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -107,17 +140,6 @@ const ContactUs = () => {
                   <div>
                     <h3>Email</h3>
                     <p>hello@beezeecares.com</p>
-                  </div>
-                  <div className="card-glow"></div>
-                </div>
-
-                <div className="contact-info-card reveal">
-                  <div className="contact-icon green">
-                    <FaGlobe />
-                  </div>
-                  <div>
-                    <h3>Website</h3>
-                    <p>www.beezeecares.com</p>
                   </div>
                   <div className="card-glow"></div>
                 </div>
@@ -172,7 +194,21 @@ const ContactUs = () => {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="contact-form">
+                <>
+                  {error && (
+                    <div className="error-message">
+                      <p>{error}</p>
+                    </div>
+                  )}
+                  
+                  {loading && (
+                    <div className="loading-overlay">
+                      <div className="loading-spinner"></div>
+                      <p>Sending your message...</p>
+                    </div>
+                  )}
+                  
+                  <form onSubmit={handleSubmit} className={`contact-form ${loading ? 'form-disabled' : ''}`}>
                   <div className="form-group">
                     <div className={`input-wrapper ${focused === 'name' ? 'focused' : ''} ${formData.name ? 'filled' : ''}`}>
                       <FaUser className="input-icon" />
@@ -312,12 +348,13 @@ const ContactUs = () => {
                     </span>
                   </label>
 
-                  <button type="submit" className="btn btn-primary btn-submit btn-full">
-                    <span>Send Message</span>
+                  <button type="submit" className="btn btn-primary btn-submit btn-full" disabled={loading}>
+                    <span>{loading ? 'Sending...' : 'Send Message'}</span>
                     <FaPaperPlane className="btn-icon" />
                     <div className="btn-ripple"></div>
                   </button>
                 </form>
+                </>
               )}
             </div>
           </div>

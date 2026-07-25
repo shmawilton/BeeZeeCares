@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { IoCallOutline, IoGlobeOutline, IoMailOutline } from 'react-icons/io5'
+import { FaFacebookF, FaInstagram } from 'react-icons/fa'
 import './Footer.css'
 
 const Footer = () => {
@@ -53,6 +54,30 @@ const Footer = () => {
             <li><Link to="/eligibility">Careers</Link></li>
             <li><Link to="/contact">Contact</Link></li>
           </ul>
+        </div>
+
+        <div className="footer-section">
+          <h4>Follow Us</h4>
+          <div className="social-links">
+            <a 
+              href="https://www.facebook.com/share/1DMjwtwf7n/?mibextid=wwXIfr" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="social-link"
+              aria-label="Facebook"
+            >
+              <FaFacebookF />
+            </a>
+            <a 
+              href="https://www.instagram.com/beezeecares" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="social-link"
+              aria-label="Instagram"
+            >
+              <FaInstagram />
+            </a>
+          </div>
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import ScrollToTopOnRoute from './components/ScrollToTopOnRoute'
+import Chatbot from './components/Chatbot'
 import Homepage from './pages/Homepage'
 import AboutUs from './pages/AboutUs'
 import Services from './pages/Services'
@@ -27,6 +28,7 @@ function App() {
         </main>
         <Footer />
         <ScrollToTop />
+        <Chatbot />
       </div>
     </Router>
   )

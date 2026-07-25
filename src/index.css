@@ -5,9 +5,9 @@
 }
 
 :root {
-  --grey: #6b7280;
-  --grey-light: #9ca3af;
-  --grey-dark: #4b5563;
+  --grey: #1a1a1a;
+  --grey-light: #333333;
+  --grey-dark: #000000;
   --green: #10b981;
   --green-light: #34d399;
   --green-dark: #059669;
