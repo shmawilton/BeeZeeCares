@@ -70,7 +70,7 @@ const ContactUs = () => {
         throw new Error('No internet connection')
       }
 
-      const response = await fetch('http://localhost:5000/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -124,7 +124,7 @@ const ContactUs = () => {
               <div className="contact-info-cards">
                 <div className="contact-info-card reveal">
                   <div className="contact-icon green">
-                    <FaPhone />
+                    <FaPhone aria-hidden="true" />
                   </div>
                   <div>
                     <h3>Phone</h3>
@@ -135,7 +135,7 @@ const ContactUs = () => {
 
                 <div className="contact-info-card reveal">
                   <div className="contact-icon purple">
-                    <FaEnvelope />
+                    <FaEnvelope aria-hidden="true" />
                   </div>
                   <div>
                     <h3>Email</h3>
@@ -146,7 +146,7 @@ const ContactUs = () => {
 
                 <div className="contact-info-card reveal">
                   <div className="contact-icon purple">
-                    <FaClock />
+                    <FaClock aria-hidden="true" />
                   </div>
                   <div>
                     <h3>Response Time</h3>
@@ -157,7 +157,7 @@ const ContactUs = () => {
               </div>
 
               <div className="privacy-note-card">
-                <FaInfoCircle className="privacy-note-icon" />
+                <FaInfoCircle className="privacy-note-icon" aria-hidden="true" />
                 <div>
                   <h3>Before You Submit</h3>
                   <p>
@@ -196,22 +196,22 @@ const ContactUs = () => {
               ) : (
                 <>
                   {error && (
-                    <div className="error-message">
+                    <div className="error-message" role="alert" aria-live="polite">
                       <p>{error}</p>
                     </div>
                   )}
                   
                   {loading && (
-                    <div className="loading-overlay">
-                      <div className="loading-spinner"></div>
+                    <div className="loading-overlay" aria-live="polite" aria-busy="true">
+                      <div className="loading-spinner" aria-hidden="true"></div>
                       <p>Sending your message...</p>
                     </div>
                   )}
                   
-                  <form onSubmit={handleSubmit} className={`contact-form ${loading ? 'form-disabled' : ''}`}>
+                  <form onSubmit={handleSubmit} className={`contact-form ${loading ? 'form-disabled' : ''}`} aria-label="Contact form">
                   <div className="form-group">
                     <div className={`input-wrapper ${focused === 'name' ? 'focused' : ''} ${formData.name ? 'filled' : ''}`}>
-                      <FaUser className="input-icon" />
+                      <FaUser className="input-icon" aria-hidden="true" />
                       <label htmlFor="name">Name *</label>
                       <input
                         type="text"
@@ -222,6 +222,7 @@ const ContactUs = () => {
                         onFocus={() => handleFocus('name')}
                         onBlur={handleBlur}
                         required
+                        aria-required="true"
                         placeholder="Enter your name"
                       />
                       <div className="input-line"></div>
@@ -230,7 +231,7 @@ const ContactUs = () => {
 
                   <div className="form-group">
                     <div className={`input-wrapper ${focused === 'email' ? 'focused' : ''} ${formData.email ? 'filled' : ''}`}>
-                      <FaEnvelope className="input-icon" />
+                      <FaEnvelope className="input-icon" aria-hidden="true" />
                       <label htmlFor="email">Email *</label>
                       <input
                         type="email"
@@ -241,6 +242,7 @@ const ContactUs = () => {
                         onFocus={() => handleFocus('email')}
                         onBlur={handleBlur}
                         required
+                        aria-required="true"
                         placeholder="Enter your email"
                       />
                       <div className="input-line"></div>
@@ -249,7 +251,7 @@ const ContactUs = () => {
 
                   <div className="form-group">
                     <div className={`input-wrapper ${focused === 'phone' ? 'focused' : ''} ${formData.phone ? 'filled' : ''}`}>
-                      <FaPhone className="input-icon" />
+                      <FaPhone className="input-icon" aria-hidden="true" />
                       <label htmlFor="phone">Phone (optional)</label>
                       <input
                         type="tel"
@@ -267,7 +269,7 @@ const ContactUs = () => {
 
                   <div className="form-group">
                     <div className={`input-wrapper select-wrapper ${focused === 'reason' ? 'focused' : ''} ${formData.reason ? 'filled' : ''}`}>
-                      <FaComment className="input-icon" />
+                      <FaComment className="input-icon" aria-hidden="true" />
                       <label htmlFor="reason">Reason for Contact *</label>
                       <select
                         id="reason"
@@ -277,6 +279,7 @@ const ContactUs = () => {
                         onFocus={() => handleFocus('reason')}
                         onBlur={handleBlur}
                         required
+                        aria-required="true"
                       >
                         <option value="">Select a reason</option>
                         {contactReasons.map((reason) => (
@@ -289,7 +292,7 @@ const ContactUs = () => {
 
                   <div className="form-group">
                     <div className={`input-wrapper textarea-wrapper ${focused === 'message' ? 'focused' : ''} ${formData.message ? 'filled' : ''}`}>
-                      <FaComment className="input-icon" />
+                      <FaComment className="input-icon" aria-hidden="true" />
                       <label htmlFor="message">Message *</label>
                       <textarea
                         id="message"
@@ -299,6 +302,7 @@ const ContactUs = () => {
                         onFocus={() => handleFocus('message')}
                         onBlur={handleBlur}
                         required
+                        aria-required="true"
                         rows="6"
                         placeholder="Tell us how we can help you..."
                       />
@@ -319,6 +323,7 @@ const ContactUs = () => {
                           checked={formData.preferredContact === 'Email'}
                           onChange={handleChange}
                           required
+                          aria-required="true"
                         />
                         <span>Email</span>
                       </label>
@@ -342,6 +347,7 @@ const ContactUs = () => {
                       checked={formData.consent}
                       onChange={handleChange}
                       required
+                      aria-required="true"
                     />
                     <span>
                       I understand that this form should not be used to submit confidential or sensitive personal information.

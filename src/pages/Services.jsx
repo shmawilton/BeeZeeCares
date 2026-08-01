@@ -2,13 +2,13 @@ import {
   FaBed,
   FaCheckCircle,
   FaClipboardList,
-  FaHandshake,
   FaHeart,
   FaStar,
   FaUsers
 } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import Accordion from '../components/Accordion'
+import ProgramFinder from '../components/ProgramFinder'
 import './PageStyles.css'
 
 const iissFocusAreas = [
@@ -143,80 +143,70 @@ const faqItems = [
 const Services = () => {
   return (
     <div className="page">
-      <div className="page-content">
+      <div className="page-header">
         <div className="container">
-          <section className="content-section">
+          <h1>Our Programs & Services</h1>
+          <p className="page-subtitle">Empowering Individuals, Strengthening Families, Building Communities</p>
+        </div>
+      </div>
+
+      <div className="page-content">
+        <ProgramFinder />
+        <div className="container">
+          <section className="content-section programs-services-section">
             <h1 className="page-title">Programs & Services</h1>
             <p className="page-subtitle-text">
-              Person-centered services, educational opportunities, inclusive community programs, and strategic partnerships.
+              Person-centered services, educational opportunities, inclusive community programs, and strategic
+              partnerships.
             </p>
-          </section>
-
-          <section className="content-section">
-            <div className="service-detail-card">
-              <div className="service-detail-header">
-                <div className="service-detail-icon purple">
-                  <FaHandshake />
+            <div className="service-detail-grid">
+              <div className="service-detail-card">
+                <div className="service-detail-header">
+                  <div className="service-detail-icon purple">
+                    <FaCheckCircle />
+                  </div>
+                  <h2>Individualized Intensive Support Services (IISS)</h2>
                 </div>
-                <h2>Maryland Autism Waiver Services: Coming Soon</h2>
+                <p>
+                  Individualized Intensive Support Services help participants develop the skills needed to increase
+                  independence, improve daily functioning, and participate more fully at home and in the community.
+                </p>
+                <h3>Services may focus on:</h3>
+                <ul className="service-features">
+                  {iissFocusAreas.map((item) => (
+                    <li key={item}>
+                      <FaCheckCircle className="list-icon" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p>
-                BeeZee Cares is currently in the process of becoming an approved provider for the Maryland Autism
-                Waiver. Once approved, we will provide high-quality, person-centered services in accordance with
-                Maryland Autism Waiver requirements.
-              </p>
-            </div>
-          </section>
 
-          <section className="content-section">
-            <div className="service-detail-card">
-              <div className="service-detail-header">
-                <div className="service-detail-icon purple">
-                  <FaCheckCircle />
+              <div className="service-detail-card">
+                <div className="service-detail-header">
+                  <div className="service-detail-icon green">
+                    <FaBed />
+                  </div>
+                  <h2>Respite Services</h2>
                 </div>
-                <h2>Individualized Intensive Support Services (IISS)</h2>
+                <p>
+                  Respite Services provide temporary relief for parents and caregivers while ensuring participants
+                  receive safe, engaging, respectful, and developmentally appropriate care.
+                </p>
+                <h3>Respite services help:</h3>
+                <ul className="service-features">
+                  {respiteBenefits.map((item) => (
+                    <li key={item}>
+                      <FaCheckCircle className="list-icon" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="service-note">
+                  All Autism Waiver services will be provided in accordance with each participant's approved
+                  Individualized Service Plan (ISP) and applicable Maryland Autism Waiver requirements.
+                </p>
               </div>
-              <p>
-                Individualized Intensive Support Services help participants develop the skills needed to increase
-                independence, improve daily functioning, and participate more fully at home and in the community.
-              </p>
-              <h3>Services may focus on:</h3>
-              <ul className="service-features">
-                {iissFocusAreas.map((item) => (
-                  <li key={item}>
-                    <FaCheckCircle className="list-icon" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          <section className="content-section">
-            <div className="service-detail-card">
-              <div className="service-detail-header">
-                <div className="service-detail-icon green">
-                  <FaBed />
-                </div>
-                <h2>Respite Services</h2>
-              </div>
-              <p>
-                Respite Services provide temporary relief for parents and caregivers while ensuring participants
-                receive safe, engaging, respectful, and developmentally appropriate care.
-              </p>
-              <h3>Respite services help:</h3>
-              <ul className="service-features">
-                {respiteBenefits.map((item) => (
-                  <li key={item}>
-                    <FaCheckCircle className="list-icon" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="service-note">
-                All Autism Waiver services will be provided in accordance with each participant's approved
-                Individualized Service Plan (ISP) and applicable Maryland Autism Waiver requirements.
-              </p>
             </div>
           </section>
 
@@ -228,7 +218,7 @@ const Services = () => {
             </p>
             <div className="services-grid">
               {programCards.map((program) => (
-                <div className="service-card" key={program.title}>
+                <div key={program.title} className="service-card">
                   <div className={`service-icon-box ${program.color}`}>
                     {program.icon}
                   </div>
@@ -260,6 +250,7 @@ const Services = () => {
               </div>
             </div>
           </section>
+
 
           <section className="content-section">
             <h2 className="text-center">Frequently Asked Questions</h2>

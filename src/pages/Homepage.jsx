@@ -17,21 +17,24 @@ const programHighlights = [
     description:
       'BeeZee Cares is currently in the process of becoming an approved provider for the Maryland Autism Waiver.',
     icon: <FaCheckCircle />,
-    color: 'purple'
+    color: 'purple',
+    link: '/services'
   },
   {
     title: 'Inclusive Community Programs',
     description:
       'We offer educational workshops, caregiver support, inclusive recreation, adaptive programming, and community events.',
     icon: <FaUsers />,
-    color: 'green'
+    color: 'green',
+    link: '/services'
   },
   {
     title: 'Partnerships That Expand Access',
     description:
       'We collaborate with families, professionals, organizations, and community partners to create opportunities for belonging.',
     icon: <FaHandshake />,
-    color: 'purple'
+    color: 'purple',
+    link: '/eligibility'
   }
 ]
 
@@ -74,6 +77,7 @@ const Homepage = () => {
           src="/Details/Copy of BeeZee Cares Banner.png"
           alt="BeeZee Cares Banner"
           className="banner-image"
+          loading="lazy"
           onError={(e) => {
             e.target.style.display = 'none'
           }}
@@ -145,13 +149,20 @@ const Homepage = () => {
           </p>
           <div className="services-grid">
             {programHighlights.map((item) => (
-              <div key={item.title} className={`service-preview-card service-card-${item.color} reveal`} ref={addToRefs}>
-                <div className="service-icon-wrapper">
-                  <span className="service-icon">{item.icon}</span>
+              <Link
+                key={item.title}
+                to={item.link}
+                className="service-preview-card-link"
+                aria-label={`Learn more about ${item.title}`}
+              >
+                <div className={`service-preview-card service-card-${item.color} reveal`} ref={addToRefs}>
+                  <div className="service-icon-wrapper">
+                    <span className="service-icon">{item.icon}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
+              </Link>
             ))}
           </div>
           <div className="text-center">

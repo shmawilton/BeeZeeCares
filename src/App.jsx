@@ -2,7 +2,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import ScrollProgress from './components/ScrollProgress'
 import ScrollToTopOnRoute from './components/ScrollToTopOnRoute'
+import Breadcrumb from './components/Breadcrumb'
 import Chatbot from './components/Chatbot'
 import Homepage from './pages/Homepage'
 import AboutUs from './pages/AboutUs'
@@ -13,10 +15,12 @@ import './App.css'
 
 function App() {
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ScrollToTopOnRoute />
+      <ScrollProgress />
       <div className="App">
         <Header />
+        <Breadcrumb />
         <main className="main-content">
           <Routes>
 

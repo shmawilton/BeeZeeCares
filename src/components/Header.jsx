@@ -1,24 +1,45 @@
 import { Link, useLocation } from 'react-router-dom'
-import { FaBars, FaTimes, FaHome, FaInfoCircle, FaConciergeBell, FaHandshake, FaEnvelope } from 'react-icons/fa'
-import { useState } from 'react'
+import { FaArrowLeft, FaBars, FaTimes, FaHome, FaInfoCircle, FaConciergeBell, FaHandshake, FaEnvelope } from 'react-icons/fa'
+import { useState, useEffect } from 'react'
 import './Header.css'
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const location = useLocation()
 
   const isActive = (path) => location.pathname === path
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isMenuOpen])
+
   return (
-    <header className="header">
+    <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
         <Link to="/" className="logo-container">
           <img 
             src="/Details/Copy of Logo.png" 
             alt="BeeZee Cares Logo" 
             className="logo"
+            loading="eager"
             onError={(e) => {
               e.target.style.display = 'none'
               e.target.nextSibling.style.display = 'flex'
@@ -33,61 +54,95 @@ const Header = () => {
         <Link 
           to="/contact" 
           className={`mobile-contact-btn ${isActive('/contact') ? 'active' : ''}`}
+          aria-label="Contact us"
         >
           <FaEnvelope />
         </Link>
 
-        <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`}>
-          <Link 
-            to="/" 
-            className={`nav-link ${isActive('/') ? 'active' : ''}`}
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <span className="nav-icon-wrapper">
-              <FaHome className="nav-icon" />
-            </span>
-            <span className="nav-text">Home</span>
-          </Link>
-          <Link 
-            to="/about" 
-            className={`nav-link ${isActive('/about') ? 'active' : ''}`}
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <span className="nav-icon-wrapper">
-              <FaInfoCircle className="nav-icon" />
-            </span>
-            <span className="nav-text">About Us</span>
-          </Link>
-          <Link 
-            to="/services" 
-            className={`nav-link ${isActive('/services') ? 'active' : ''}`}
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <span className="nav-icon-wrapper">
-              <FaConciergeBell className="nav-icon" />
-            </span>
-            <span className="nav-text">Programs</span>
-          </Link>
-          <Link 
-            to="/eligibility" 
-            className={`nav-link ${isActive('/eligibility') ? 'active' : ''}`}
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <span className="nav-icon-wrapper">
-              <FaHandshake className="nav-icon" />
-            </span>
-            <span className="nav-text">Get Involved</span>
-          </Link>
-          <Link 
-            to="/contact" 
-            className={`nav-link ${isActive('/contact') ? 'active' : ''}`}
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <span className="nav-icon-wrapper">
-              <FaEnvelope className="nav-icon" />
-            </span>
-            <span className="nav-text">Contact Us</span>
-          </Link>
+        <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
+          <div className="mobile-nav-header">
+            <Link 
+              to="/" 
+              className="mobile-nav-logo"
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Go to home page"
+            >
+              <img 
+                src="/Details/Copy of Logo.png" 
+                alt="BeeZee Cares Logo" 
+                className="mobile-nav-logo-img"
+                onError={(e) => {
+                  e.target.style.display = 'none'
+                }}
+              />
+            </Link>
+            <button 
+              className="mobile-nav-back"
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Close navigation menu"
+            >
+              <FaArrowLeft className="mobile-nav-back-icon" aria-hidden="true" />
+              <span>Back</span>
+            </button>
+          </div>
+
+          <div className="nav-links-wrapper">
+            <Link 
+              to="/" 
+              className={`nav-link ${isActive('/') ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Navigate to home page"
+            >
+              <span className="nav-icon-wrapper">
+                <FaHome className="nav-icon" aria-hidden="true" />
+              </span>
+              <span className="nav-text">Home</span>
+            </Link>
+            <Link 
+              to="/about" 
+              className={`nav-link ${isActive('/about') ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Navigate to about us page"
+            >
+              <span className="nav-icon-wrapper">
+                <FaInfoCircle className="nav-icon" aria-hidden="true" />
+              </span>
+              <span className="nav-text">About Us</span>
+            </Link>
+            <Link 
+              to="/services" 
+              className={`nav-link ${isActive('/services') ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Navigate to programs page"
+            >
+              <span className="nav-icon-wrapper">
+                <FaConciergeBell className="nav-icon" aria-hidden="true" />
+              </span>
+              <span className="nav-text">Programs</span>
+            </Link>
+            <Link 
+              to="/eligibility" 
+              className={`nav-link ${isActive('/eligibility') ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Navigate to get involved page"
+            >
+              <span className="nav-icon-wrapper">
+                <FaHandshake className="nav-icon" aria-hidden="true" />
+              </span>
+              <span className="nav-text">Get Involved</span>
+            </Link>
+            <Link 
+              to="/contact" 
+              className={`nav-link ${isActive('/contact') ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Navigate to contact us page"
+            >
+              <span className="nav-icon-wrapper">
+                <FaEnvelope className="nav-icon" aria-hidden="true" />
+              </span>
+              <span className="nav-text">Contact Us</span>
+            </Link>
+          </div>
         </nav>
 
         <button 
