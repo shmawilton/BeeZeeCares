@@ -10,6 +10,8 @@ main.main-content {
   animation: fadeInContent 0.6s ease-out;
 }
 
+
+
 @keyframes fadeInContent {
   from {
     opacity: 0;
