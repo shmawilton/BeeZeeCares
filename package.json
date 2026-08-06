@@ -4,6 +4,7 @@
   "description": "BeeZee Cares Inc Website",
   "private": true,
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "cors": "^2.8.6",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",

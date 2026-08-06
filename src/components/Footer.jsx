@@ -76,6 +76,17 @@ const Footer = () => {
               <IoChevronForward className="footer-link-icon" aria-hidden="true" />
               <Link to="/contact" aria-label="Navigate to contact page">Contact</Link>
             </li>
+            <li className="footer-link-item">
+              <IoChevronForward className="footer-link-icon" aria-hidden="true" />
+              <a 
+                href="https://enrollstemacademy.youngengineers.org/public/timetable?centerId=695&gradeIds&lessonType=&termId=525&weekday"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Young Engineers STEM Academy"
+              >
+                Ye STEM Academy
+              </a>
+            </li>
           </ul>
         </div>
 

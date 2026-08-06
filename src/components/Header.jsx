@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { FaArrowLeft, FaBars, FaTimes, FaHome, FaInfoCircle, FaConciergeBell, FaHandshake, FaEnvelope } from 'react-icons/fa'
+import { FaArrowLeft, FaBars, FaTimes, FaHome, FaInfoCircle, FaConciergeBell, FaHandshake, FaEnvelope, FaFlask } from 'react-icons/fa'
 import { useState, useEffect } from 'react'
 import './Header.css'
 
@@ -51,13 +51,24 @@ const Header = () => {
           </div>
         </Link>
 
-        <Link 
-          to="/contact" 
-          className={`mobile-contact-btn ${isActive('/contact') ? 'active' : ''}`}
-          aria-label="Contact us"
-        >
-          <FaEnvelope />
-        </Link>
+        <div className="mobile-action-buttons">
+          <a 
+            href="https://enrollstemacademy.youngengineers.org/public/timetable?centerId=695&gradeIds&lessonType=&termId=525&weekday"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-yestem-btn"
+            aria-label="Visit Ye STEM Academy"
+          >
+            <FaFlask />
+          </a>
+          <Link 
+            to="/contact" 
+            className={`mobile-contact-btn ${isActive('/contact') ? 'active' : ''}`}
+            aria-label="Contact us"
+          >
+            <FaEnvelope />
+          </Link>
+        </div>
 
         <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
           <div className="mobile-nav-header">
@@ -142,6 +153,19 @@ const Header = () => {
               </span>
               <span className="nav-text">Contact Us</span>
             </Link>
+            <a 
+              href="https://enrollstemacademy.youngengineers.org/public/timetable?centerId=695&gradeIds&lessonType=&termId=525&weekday"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link yestem-link"
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Visit Ye STEM Academy"
+            >
+              <span className="nav-icon-wrapper">
+                <FaFlask className="nav-icon" aria-hidden="true" />
+              </span>
+              <span className="nav-text">Ye STEM</span>
+            </a>
           </div>
         </nav>
 

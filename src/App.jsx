@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
@@ -6,6 +7,7 @@ import ScrollProgress from './components/ScrollProgress'
 import ScrollToTopOnRoute from './components/ScrollToTopOnRoute'
 import Breadcrumb from './components/Breadcrumb'
 import Chatbot from './components/Chatbot'
+import YeStemPopup from './components/YeStemPopup'
 import Homepage from './pages/Homepage'
 import AboutUs from './pages/AboutUs'
 import Services from './pages/Services'
@@ -35,6 +37,8 @@ function App() {
         <Footer />
         <ScrollToTop />
         <Chatbot />
+        <YeStemPopup />
+        <Analytics />
       </div>
     </Router>
   )
