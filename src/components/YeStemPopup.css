@@ -5,39 +5,26 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 10000;
   padding: 20px;
-  animation: fadeIn 0.3s ease-out;
-}
-
-.yestem-popup-container {
-  position: relative;
-  max-width: 900px;
-  width: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 
-    0 25px 50px -12px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-  animation: slideInUp 0.4s ease-out;
+  animation: fadeIn 0.4s ease-out;
 }
 
 .yestem-popup-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 40px;
-  height: 40px;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  color: white;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  color: #764ba2;
   font-size: 1.5rem;
   display: flex;
   align-items: center;
@@ -45,74 +32,69 @@
   cursor: pointer;
   transition: all 0.3s ease;
   z-index: 10;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: breathe 3s ease-in-out infinite;
 }
 
 .yestem-popup-close:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: rotate(90deg) scale(1.1);
+  background: white;
+  transform: rotate(90deg) scale(1.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
 .yestem-popup-close:active {
   transform: rotate(90deg) scale(0.95);
 }
 
-.yestem-popup-content {
-  display: flex;
-  gap: 0;
-}
-
 .yestem-popup-image {
-  flex: 1;
-  min-height: 300px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000;
-}
-
-.yestem-popup-image img {
-  width: 100%;
-  height: 100%;
+  max-width: 90vw;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: slideInUp 0.5s ease-out, breathe 4s ease-in-out infinite 0.5s;
   object-fit: contain;
-  display: block;
 }
 
-.yestem-popup-text {
-  flex: 1;
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+.yestem-popup-content {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+  padding: 24px 32px;
+  border-radius: 16px;
+  text-align: center;
   color: white;
-  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: slideInUp 0.6s ease-out 0.2s, breathe 4s ease-in-out infinite 0.7s;
+  max-width: 90vw;
 }
 
-.yestem-popup-text h3 {
+.yestem-popup-content h3 {
   font-family: 'Poppins', sans-serif;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin: 0 0 12px 0;
   line-height: 1.2;
-  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.yestem-popup-text p {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-bottom: 24px;
+.yestem-popup-content p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 16px 0;
   opacity: 0.95;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .yestem-popup-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 32px;
+  padding: 12px 28px;
   background: white;
   color: #764ba2;
   text-decoration: none;
@@ -121,55 +103,72 @@
   border-radius: 50px;
   transition: all 0.3s ease;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: breathe 4s ease-in-out infinite 0.9s;
 }
 
 .yestem-popup-cta:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.05);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
   background: #f8f8f8;
 }
 
 .yestem-popup-cta:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
   .yestem-popup-overlay {
-    padding: 16px;
-  }
-
-  .yestem-popup-container {
-    border-radius: 20px;
-  }
-
-  .yestem-popup-content {
+    padding: 15px;
     flex-direction: column;
   }
 
+  .yestem-popup-close {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+
   .yestem-popup-image {
-    min-height: 200px;
-    max-height: 250px;
-  }
-
-  .yestem-popup-text {
-    padding: 28px 24px;
-  }
-
-  .yestem-popup-text h3 {
-    font-size: 1.5rem;
-    margin-bottom: 12px;
-  }
-
-  .yestem-popup-text p {
-    font-size: 0.95rem;
+    max-width: 95vw;
+    max-height: 50vh;
+    border-radius: 16px;
     margin-bottom: 20px;
   }
 
+  .yestem-popup-content {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    padding: 20px 24px;
+    border-radius: 14px;
+    max-width: 95vw;
+    width: 100%;
+  }
+
+  .yestem-popup-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .yestem-popup-content p {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+
   .yestem-popup-cta {
-    padding: 12px 28px;
+    padding: 10px 24px;
     font-size: 0.95rem;
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .yestem-popup-overlay {
+    padding: 10px;
   }
 
   .yestem-popup-close {
@@ -177,39 +176,34 @@
     right: 12px;
     width: 36px;
     height: 36px;
-    font-size: 1.25rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .yestem-popup-overlay {
-    padding: 12px;
-  }
-
-  .yestem-popup-container {
-    border-radius: 16px;
+    font-size: 1.2rem;
   }
 
   .yestem-popup-image {
-    min-height: 160px;
-    max-height: 200px;
+    max-width: 100vw;
+    max-height: 45vh;
+    border-radius: 12px;
+    margin-bottom: 15px;
   }
 
-  .yestem-popup-text {
-    padding: 24px 20px;
+  .yestem-popup-content {
+    padding: 16px 20px;
+    border-radius: 12px;
+    max-width: 100vw;
   }
 
-  .yestem-popup-text h3 {
-    font-size: 1.3rem;
+  .yestem-popup-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
   }
 
-  .yestem-popup-text p {
+  .yestem-popup-content p {
     font-size: 0.9rem;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .yestem-popup-cta {
-    padding: 12px 24px;
+    padding: 10px 20px;
     font-size: 0.9rem;
   }
 }
@@ -227,11 +221,20 @@
 @keyframes slideInUp {
   from {
     opacity: 0;
-    transform: translateY(30px) scale(0.95);
+    transform: translateY(40px) scale(0.9);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
   }
 }
 
