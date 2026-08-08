@@ -67,25 +67,33 @@ const cards = [
     title: 'Partner',
     description: 'Collaborate on community initiatives and inclusive programs.',
     icon: <FaHandshake />,
-    color: 'purple'
+    color: 'purple',
+    link: '#collaboration',
+    buttonText: 'View Partnership Options'
   },
   {
     title: 'Volunteer',
     description: 'Share your time, talent, and care at events and programs.',
     icon: <FaUsers />,
-    color: 'green'
+    color: 'green',
+    link: '#involvement',
+    buttonText: 'Explore Opportunities'
   },
   {
     title: 'Support',
     description: 'Sponsor programs, donate resources, or make a financial contribution.',
     icon: <FaHeart />,
-    color: 'purple'
+    color: 'purple',
+    link: '#involvement',
+    buttonText: 'Ways to Support'
   },
   {
     title: 'Work With Us',
     description: 'Express interest in future employment, consulting, or contractor opportunities.',
     icon: <FaBriefcase />,
-    color: 'green'
+    color: 'green',
+    link: '#work-with-us',
+    buttonText: 'View Openings'
   }
 ]
 
@@ -164,13 +172,16 @@ const Eligibility = () => {
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
+                  <a href={item.link} className="eligibility-card-link">
+                    {item.buttonText}
+                  </a>
                   <div className="card-decoration"></div>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="content-section referral-section">
+          <section className="content-section referral-section" id="collaboration">
             <div className="section-header reveal" ref={addToRefs}>
               <h2>We Welcome Collaboration With</h2>
               <p>
@@ -203,7 +214,7 @@ const Eligibility = () => {
             </div>
           </section>
 
-          <section className="content-section referral-info-section reveal" ref={addToRefs}>
+          <section className="content-section referral-info-section reveal" ref={addToRefs} id="involvement">
             <div className="referral-info-card">
               <div className="referral-info-icon">
                 <FaHeart />
@@ -223,7 +234,7 @@ const Eligibility = () => {
             </div>
           </section>
 
-          <section className="content-section referral-info-section reveal" ref={addToRefs}>
+          <section className="content-section referral-info-section reveal" ref={addToRefs} id="work-with-us">
             <div className="referral-info-card">
               <div className="referral-info-icon">
                 <FaBriefcase />

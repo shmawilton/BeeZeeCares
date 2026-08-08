@@ -84,7 +84,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label="Visit Young Engineers STEM Academy"
               >
-                Ye STEM Academy
+                Young Engineers STEM Academy
               </a>
             </li>
           </ul>

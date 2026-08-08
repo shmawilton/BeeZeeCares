@@ -15,12 +15,12 @@
   --purple-light: #a78bfa;
   --purple-dark: #7c3aed;
   --white: #ffffff;
-  --grey-bg: #e0e0e0;
-  --neu-bg: #e0e0e0;
+  --grey-bg: #ffffff;
+  --neu-bg: #ffffff;
   --neu-shadow-light: #ffffff;
-  --neu-shadow-dark: #a8a8a8;
-  --neu-inset-light: #f5f5f5;
-  --neu-inset-dark: #c8c8c8;
+  --neu-shadow-dark: #d1d1d1;
+  --neu-inset-light: #ffffff;
+  --neu-inset-dark: #e0e0e0;
   --neu-shadow-size: 12px;
   --neu-shadow-blur: 24px;
 }

@@ -10,7 +10,7 @@ const programs = [
     ageGroup: 'All ages',
     description: 'Comprehensive services for individuals enrolled in the Maryland Autism Waiver Program.',
     eligibility: 'Must be enrolled in Maryland Autism Waiver Program',
-    link: '/services'
+    link: '/contact'
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const programs = [
     ageGroup: 'All ages',
     description: 'Help participants develop skills needed for independence, daily functioning, and community participation.',
     eligibility: 'Must be enrolled in Maryland Autism Waiver Program',
-    link: '/services'
+    link: '/contact'
   },
   {
     id: 3,
@@ -28,25 +28,25 @@ const programs = [
     ageGroup: 'All ages',
     description: 'Temporary relief for parents and caregivers while ensuring participants receive safe, engaging care.',
     eligibility: 'Must be enrolled in Maryland Autism Waiver Program',
-    link: '/services'
+    link: '/contact'
   },
   {
     id: 4,
     title: 'BeeZee Sensory Gym Programs',
     category: 'Community Programs',
-    ageGroup: '2-12 years',
+    ageGroup: '2-13 years',
     description: 'Inclusive recreational and educational programs at our flagship community partner location.',
     eligibility: 'Open to community',
-    link: '/services'
+    link: 'https://beezeesensory.com/'
   },
   {
     id: 5,
-    title: 'Special Olympics Young Athletes',
+    title: 'Special Olympics of Maryland (Young Athletes Program)',
     category: 'Community Programs',
     ageGroup: '2-7 years',
     description: 'Introduction to fundamental movement and sports skills for children with and without disabilities.',
     eligibility: 'Open to community',
-    link: '/services'
+    link: 'https://www.somd.org/programs/young-athletes-program/'
   },
   {
     id: 6,
@@ -55,7 +55,7 @@ const programs = [
     ageGroup: '4-14 years',
     description: 'Hands-on mechanics, engineering, robotics, coding, and LEGO experiences.',
     eligibility: 'Open to community',
-    link: '/services'
+    link: 'https://enrollstemacademy.youngengineers.org/public/timetable?centerId=695&gradeIds&lessonType=&termId=525&weekday'
   }
 ]
 
@@ -148,8 +148,8 @@ const ProgramFinder = () => {
                 <p>{program.description}</p>
                 <div className="program-card-footer">
                   <span className="program-eligibility">{program.eligibility}</span>
-                  <a href={program.link} className="program-link" aria-label={`Learn more about ${program.title}`}>
-                    Learn More <FaArrowRight className="link-icon" aria-hidden="true" />
+                  <a href={program.link} className="program-link" aria-label={`Learn more about ${program.title}`} target={program.link.startsWith('http') ? '_blank' : '_self'} rel={program.link.startsWith('http') ? 'noopener noreferrer' : ''}>
+                    {program.link.includes('youngengineers.org') ? 'Sign Up' : program.link.startsWith('http') ? 'Learn More' : 'Contact Us'} <FaArrowRight className="link-icon" aria-hidden="true" />
                   </a>
                 </div>
               </div>

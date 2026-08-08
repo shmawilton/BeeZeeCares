@@ -57,7 +57,7 @@ const Header = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="mobile-yestem-btn"
-            aria-label="Visit Ye STEM Academy"
+            aria-label="Visit Young Engineers STEM Academy"
           >
             <FaFlask />
           </a>
@@ -159,12 +159,12 @@ const Header = () => {
               rel="noopener noreferrer"
               className="nav-link yestem-link"
               onClick={() => setIsMenuOpen(false)}
-              aria-label="Visit Ye STEM Academy"
+              aria-label="Visit Young Engineers STEM Academy"
             >
               <span className="nav-icon-wrapper">
                 <FaFlask className="nav-icon" aria-hidden="true" />
               </span>
-              <span className="nav-text">Ye STEM</span>
+              <span className="nav-text">Young Engineers STEM Academy</span>
             </a>
           </div>
         </nav>

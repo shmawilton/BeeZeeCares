@@ -1,47 +1,61 @@
 import { useState, useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
 import { IoClose } from 'react-icons/io5'
 import './YeStemPopup.css'
 
 const YeStemPopup = () => {
   const [isVisible, setIsVisible] = useState(false)
-  const location = useLocation()
-
-  // Pages where popup should show
-  const eligiblePages = ['/', '/services']
+  const [hasClosed, setHasClosed] = useState(false)
 
   useEffect(() => {
-    // Check if popup was dismissed in current session
-    const dismissed = sessionStorage.getItem('yestem-popup-dismissed')
-    
-    // Only show on eligible pages
-    if (!eligiblePages.includes(location.pathname) || dismissed) {
-      return
-    }
+    console.log('YeStemPopup mounted')
+    let initialTimer
+    let intervalTimers = []
 
-    const handleScroll = () => {
-      const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100
-      
-      // Show popup when user scrolls to 30%
-      if (scrollPercent > 30 && !sessionStorage.getItem('yestem-popup-dismissed')) {
+    // Show popup after 1 second of visiting the site
+    initialTimer = setTimeout(() => {
+      console.log('Initial timer fired (1s)')
+      setIsVisible(true)
+      console.log('Popup shown via initial timer')
+    }, 1000)
+
+    return () => {
+      console.log('YeStemPopup cleanup')
+      if (initialTimer) clearTimeout(initialTimer)
+      intervalTimers.forEach(timer => clearTimeout(timer))
+    }
+  }, [])
+
+  // Start interval timers after popup is closed
+  useEffect(() => {
+    if (!hasClosed) return
+
+    console.log('Starting interval timers after close')
+    const intervals = [10000, 15000, 20000] // 10s, 15s, 20s
+    const timers = []
+
+    intervals.forEach((delay, index) => {
+      const timer = setTimeout(() => {
+        console.log(`Interval timer fired (${delay / 1000}s)`)
         setIsVisible(true)
-        window.removeEventListener('scroll', handleScroll)
-      }
-    }
+        console.log('Popup shown via interval timer')
+      }, delay)
+      timers.push(timer)
+    })
 
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [location.pathname])
+    return () => {
+      timers.forEach(timer => clearTimeout(timer))
+    }
+  }, [hasClosed])
 
   const handleClose = () => {
     setIsVisible(false)
-    // Store dismissal in session storage (persists until tab closed)
-    sessionStorage.setItem('yestem-popup-dismissed', 'true')
+    setHasClosed(true)
+    console.log('Popup closed, interval timers started')
   }
 
   const handleLinkClick = () => {
     setIsVisible(false)
-    sessionStorage.setItem('yestem-popup-dismissed', 'true')
+    setHasClosed(true)
   }
 
   if (!isVisible) return null
