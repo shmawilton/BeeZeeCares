@@ -607,6 +607,33 @@
   line-height: 1.8;
 }
 
+.service-card-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.service-card-link:hover {
+  color: var(--purple-dark);
+  transform: translateX(4px);
+}
+
+.service-card-image {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  box-shadow:
+    6px 6px 12px var(--neu-shadow-dark),
+    -6px -6px 12px var(--neu-shadow-light);
+}
+
 .cta-box {
   background: var(--neu-bg);
   padding: 2.5rem;

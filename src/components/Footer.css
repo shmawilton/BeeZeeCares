@@ -115,7 +115,7 @@
   margin: 0 auto;
   padding: 0 2rem 2rem;
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
   gap: 2rem;
   position: relative;
   z-index: 2;
@@ -233,6 +233,26 @@
   color: var(--purple);
 }
 
+.ecosystem-link {
+  color: var(--grey-dark);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: default;
+}
+
+.ecosystem-link.current-site {
+  color: var(--purple);
+}
+
+.ecosystem-description {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--grey);
+  font-weight: 400;
+  margin-top: 0.15rem;
+  margin-left: 1.5rem;
+}
+
 .social-links {
   display: flex;
   gap: 1rem;
@@ -329,6 +349,10 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
   }
+
+  .ecosystem-description {
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 768px) {
@@ -359,6 +383,11 @@
   .contact-info li,
   .footer-link-item {
     justify-content: center;
+  }
+
+  .ecosystem-description {
+    margin-left: 0;
+    text-align: center;
   }
 
   .footer-bottom {

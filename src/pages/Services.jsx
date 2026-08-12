@@ -34,7 +34,10 @@ const programCards = [
     description:
       'Many BeeZee Cares programs and events are hosted through our close partnership with BeeZee Sensory Gym, an inclusive recreational and educational space designed to support individuals of all abilities and their families.',
     icon: <FaHeart />,
-    color: 'purple'
+    color: 'purple',
+    link: 'https://beezeesensory.com/',
+    linkText: 'Explore BeeZee Sensory Gym →',
+    image: '/marketing/beezeesensory.png'
   },
   {
     title: 'Special Olympics Maryland: Young Athletes Program',
@@ -219,11 +222,30 @@ const Services = () => {
             <div className="services-grid">
               {programCards.map((program) => (
                 <div key={program.title} className="service-card">
-                  <div className={`service-icon-box ${program.color}`}>
-                    {program.icon}
-                  </div>
+                  {program.image ? (
+                    <img
+                      src={program.image}
+                      alt={program.title}
+                      className="service-card-image"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className={`service-icon-box ${program.color}`}>
+                      {program.icon}
+                    </div>
+                  )}
                   <h3>{program.title}</h3>
                   <p>{program.description}</p>
+                  {program.link && (
+                    <a
+                      href={program.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="service-card-link"
+                    >
+                      {program.linkText}
+                    </a>
+                  )}
                 </div>
               ))}
             </div>

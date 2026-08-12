@@ -230,6 +230,17 @@ const Eligibility = () => {
                     </li>
                   ))}
                 </ul>
+                <p className="sensory-cta">
+                  Looking for sensory-friendly play and recreation?{' '}
+                  <a
+                    href="https://beezeesensory.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contextual-link"
+                  >
+                    Explore BeeZee Sensory Gym →
+                  </a>
+                </p>
               </div>
             </div>
           </section>

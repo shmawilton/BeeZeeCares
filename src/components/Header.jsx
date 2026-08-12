@@ -1,12 +1,14 @@
 import { Link, useLocation } from 'react-router-dom'
-import { FaArrowLeft, FaBars, FaTimes, FaHome, FaInfoCircle, FaConciergeBell, FaHandshake, FaEnvelope, FaFlask } from 'react-icons/fa'
-import { useState, useEffect } from 'react'
+import { FaArrowLeft, FaBars, FaTimes, FaHome, FaInfoCircle, FaConciergeBell, FaHandshake, FaEnvelope, FaFlask, FaChevronDown } from 'react-icons/fa'
+import { useState, useEffect, useRef } from 'react'
 import './Header.css'
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isEcosystemOpen, setIsEcosystemOpen] = useState(false)
   const location = useLocation()
+  const ecosystemRef = useRef(null)
 
   const isActive = (path) => location.pathname === path
 
@@ -31,25 +33,66 @@ const Header = () => {
     }
   }, [isMenuOpen])
 
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (ecosystemRef.current && !ecosystemRef.current.contains(event.target)) {
+        setIsEcosystemOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
-        <Link to="/" className="logo-container">
-          <img 
-            src="/Details/Copy of Logo.png" 
-            alt="BeeZee Cares Logo" 
-            className="logo"
-            loading="eager"
-            onError={(e) => {
-              e.target.style.display = 'none'
-              e.target.nextSibling.style.display = 'flex'
-            }}
-          />
-          <div className="logo-text" style={{ display: 'none' }}>
-            <span className="logo-icon">🐝</span>
-            <span className="logo-name">BeeZee Cares</span>
+        <div className="logo-ecosystem-wrapper">
+          <Link to="/" className="logo-container">
+            <img
+              src="/Details/Copy of Logo.png"
+              alt="BeeZee Cares Logo"
+              className="logo"
+              loading="eager"
+              onError={(e) => {
+                e.target.style.display = 'none'
+                e.target.nextSibling.style.display = 'flex'
+              }}
+            />
+            <div className="logo-text" style={{ display: 'none' }}>
+              <span className="logo-icon">🐝</span>
+              <span className="logo-name">BeeZee Cares</span>
+            </div>
+          </Link>
+
+          <div className="ecosystem-switcher" ref={ecosystemRef}>
+          <button
+            className="ecosystem-toggle"
+            onClick={() => setIsEcosystemOpen(!isEcosystemOpen)}
+            aria-label="Switch between BeeZee ecosystem sites"
+            aria-expanded={isEcosystemOpen}
+          >
+            <span className="ecosystem-label">BeeZee Cares</span>
+            <FaChevronDown className={`ecosystem-chevron ${isEcosystemOpen ? 'open' : ''}`} />
+          </button>
+          <div className={`ecosystem-dropdown ${isEcosystemOpen ? 'open' : ''}`}>
+            <div className="ecosystem-item current">
+              <span className="ecosystem-name">BeeZee Cares</span>
+              <span className="ecosystem-status">Current</span>
+            </div>
+            <a
+              href="https://beezeesensory.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ecosystem-item"
+              onClick={() => setIsEcosystemOpen(false)}
+            >
+              <span className="ecosystem-name">BeeZee Sensory Gym</span>
+              <span className="ecosystem-subtitle">A BeeZee Cares initiative</span>
+            </a>
           </div>
-        </Link>
+        </div>
+        </div>
 
         <div className="mobile-action-buttons">
           <a 

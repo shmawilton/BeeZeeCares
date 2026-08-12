@@ -8,6 +8,7 @@ import ScrollToTopOnRoute from './components/ScrollToTopOnRoute'
 import Breadcrumb from './components/Breadcrumb'
 import Chatbot from './components/Chatbot'
 import YeStemPopup from './components/YeStemPopup'
+import CallButton from './components/CallButton'
 import Homepage from './pages/Homepage'
 import AboutUs from './pages/AboutUs'
 import Services from './pages/Services'
@@ -39,6 +40,7 @@ function App() {
         <ScrollToTop />
         <Chatbot />
         <YeStemPopup />
+        <CallButton />
         <Analytics />
       </div>
     </Router>

@@ -91,6 +91,29 @@ const Footer = () => {
         </div>
 
         <div className="footer-section">
+          <h4>Explore BeeZee</h4>
+          <ul className="footer-links" aria-label="BeeZee ecosystem links">
+            <li className="footer-link-item">
+              <IoChevronForward className="footer-link-icon" aria-hidden="true" />
+              <span className="ecosystem-link current-site">BeeZee Cares</span>
+              <span className="ecosystem-description">Parent organization</span>
+            </li>
+            <li className="footer-link-item">
+              <IoChevronForward className="footer-link-icon" aria-hidden="true" />
+              <a
+                href="https://beezeesensory.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit BeeZee Sensory Gym website"
+              >
+                BeeZee Sensory Gym
+              </a>
+              <span className="ecosystem-description">A BeeZee Cares initiative</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="footer-section">
           <h4>Follow Us</h4>
           <div className="social-links" aria-label="Social media links">
             <a 

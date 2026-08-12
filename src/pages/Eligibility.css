@@ -621,6 +621,25 @@
   margin-top: 0.25rem;
 }
 
+.sensory-cta {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--grey);
+}
+
+.contextual-link {
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.contextual-link:hover {
+  color: var(--purple-dark);
+  transform: translateX(4px);
+  display: inline-block;
+}
+
 /* CTA Section */
 .cta-section-eligibility {
   margin: 4rem 0 2rem;

@@ -1,15 +1,18 @@
 import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { IoClose } from 'react-icons/io5'
 import './YeStemPopup.css'
 
 const YeStemPopup = () => {
   const [isVisible, setIsVisible] = useState(false)
-  const [hasClosed, setHasClosed] = useState(false)
+  const location = useLocation()
 
   useEffect(() => {
-    console.log('YeStemPopup mounted')
+    console.log('YeStemPopup mounted or route changed', location.pathname)
     let initialTimer
-    let intervalTimers = []
+
+    // Reset visibility when route changes
+    setIsVisible(false)
 
     // Show popup after 1 second of visiting the site
     initialTimer = setTimeout(() => {
@@ -21,41 +24,16 @@ const YeStemPopup = () => {
     return () => {
       console.log('YeStemPopup cleanup')
       if (initialTimer) clearTimeout(initialTimer)
-      intervalTimers.forEach(timer => clearTimeout(timer))
     }
-  }, [])
-
-  // Start interval timers after popup is closed
-  useEffect(() => {
-    if (!hasClosed) return
-
-    console.log('Starting interval timers after close')
-    const intervals = [10000, 15000, 20000] // 10s, 15s, 20s
-    const timers = []
-
-    intervals.forEach((delay, index) => {
-      const timer = setTimeout(() => {
-        console.log(`Interval timer fired (${delay / 1000}s)`)
-        setIsVisible(true)
-        console.log('Popup shown via interval timer')
-      }, delay)
-      timers.push(timer)
-    })
-
-    return () => {
-      timers.forEach(timer => clearTimeout(timer))
-    }
-  }, [hasClosed])
+  }, [location.pathname])
 
   const handleClose = () => {
     setIsVisible(false)
-    setHasClosed(true)
-    console.log('Popup closed, interval timers started')
+    console.log('Popup closed')
   }
 
   const handleLinkClick = () => {
     setIsVisible(false)
-    setHasClosed(true)
   }
 
   if (!isVisible) return null
