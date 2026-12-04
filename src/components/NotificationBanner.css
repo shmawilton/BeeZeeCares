@@ -1,0 +1,52 @@
+.notification-banner {
+  width: 100%;
+  background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--white);
+}
+
+.notification-banner-link {
+  max-width: 1400px;
+  min-height: 58px;
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--white);
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: background 0.2s ease;
+}
+
+.notification-banner-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.notification-banner-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.notification-banner-link:hover .notification-banner-arrow {
+  transform: translateX(4px);
+}
+
+.notification-banner-link:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: -5px;
+}
+
+@media (max-width: 768px) {
+  .notification-banner-link {
+    min-height: 64px;
+    padding: 0.65rem 1rem;
+    font-size: 0.82rem;
+  }
+}

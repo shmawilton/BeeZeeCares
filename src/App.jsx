@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import Header from './components/Header'
+import NotificationBanner from './components/NotificationBanner'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import ScrollProgress from './components/ScrollProgress'
@@ -23,6 +24,7 @@ function App() {
       <ScrollToTopOnRoute />
       <ScrollProgress />
       <div className="App">
+        <NotificationBanner />
         <Header />
         <Breadcrumb />
         <main className="main-content">
@@ -48,3 +50,4 @@ function App() {
 }
 
 export default App
+
