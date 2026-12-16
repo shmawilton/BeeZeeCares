@@ -49,14 +49,18 @@ const YeStemPopup = () => {
       </button>
       
       <img 
-        src="/Details/Copy%20of%20BeeZee%20Cares%20Banner.png"
-        alt="BeeZee Cares Winter/Spring Registration 2027"
+        src="/marketing/ye-stem.jpeg" 
+        alt="Young Engineers STEM Academy Program"
         className="yestem-popup-image"
         loading="lazy"
       />
       
       <div className="yestem-popup-content">
-        <h3 id="yestem-popup-title">Winter/Spring Registration 2027</h3>
+        <h3 id="yestem-popup-title">Discover STEM Excellence!</h3>
+        <p>
+          Explore our innovative Young Engineers STEM Academy programs. 
+          Build, learn, and innovate with hands-on engineering experiences.
+        </p>
         <a 
           href="https://enrollstemacademy.youngengineers.org/public/timetable?centerId=695&gradeIds&lessonType=&termId=525&weekday"
           target="_blank"
@@ -64,7 +68,7 @@ const YeStemPopup = () => {
           className="yestem-popup-cta"
           onClick={handleLinkClick}
         >
-          Register Now
+          Explore Programs
         </a>
       </div>
     </div>
