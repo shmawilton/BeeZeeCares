@@ -62,7 +62,7 @@ const YeStemPopup = () => {
           Build, learn, and innovate with hands-on engineering experiences.
         </p>
         <a 
-          href="https://enrollstemacademy.youngengineers.org/public/timetable?centerId=695&gradeIds&lessonType=&termId=525&weekday"
+          href="https://stemacademy.youngengineers.org/class-registration?location=Sparks+Glencoe%2C+MD"
           target="_blank"
           rel="noopener noreferrer"
           className="yestem-popup-cta"
