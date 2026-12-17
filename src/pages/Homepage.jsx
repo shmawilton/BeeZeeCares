@@ -75,7 +75,7 @@ const Homepage = () => {
       <section className="hero-banner">
         <img
           src="/Details/Copy of BeeZee Cares Banner.png"
-          alt="BeeZee Cares Banner"
+          alt="BeeZee Cares — supporting independence, strengthening families, and building inclusive communities"
           className="banner-image"
           loading="lazy"
           onError={(e) => {

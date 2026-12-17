@@ -157,7 +157,7 @@ const Services = () => {
         <ProgramFinder />
         <div className="container">
           <section className="content-section programs-services-section">
-            <h1 className="page-title">Programs & Services</h1>
+            <h2 className="page-title">Programs & Services</h2>
             <p className="page-subtitle-text">
               Person-centered services, educational opportunities, inclusive community programs, and strategic
               partnerships.
@@ -286,8 +286,8 @@ const Services = () => {
           </section>
 
           <section className="content-section cta-box">
-            <h2>Learn More About Autism Waiver Services</h2>
-            <p>Contact us to ask about programs, partnerships, service availability, or community initiatives.</p>
+            <h2>Questions About Programs or Services?</h2>
+            <p>Contact us to ask about current programs, service availability, partnerships, or community initiatives.</p>
             <div className="cta-buttons">
               <Link to="/contact" className="btn btn-primary">
                 Contact Us
